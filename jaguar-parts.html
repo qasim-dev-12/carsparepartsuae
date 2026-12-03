@@ -159,182 +159,344 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 	</style>
 <!-- Google tag (gtag.js) -->
 <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-E649JXLN7Z"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-E649JXLN7Z');
+<script>
+
+  window.dataLayer = window.dataLayer || [];
+
+  function gtag(){dataLayer.push(arguments);}
+
+  gtag('js', new Date());
+
+
+
+  gtag('config', 'G-E649JXLN7Z');
+
 </script>
 <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+
 })(window,document,'script','dataLayer','GTM-TSPGVLKN');</script>
 <!-- End Google Tag Manager -->
 <meta content="dVncV8eaVeYrSW7xqfjp3tgiPe2n9iEWBLh17WsXQCQ" name="google-site-verification"/>
 <meta content="8pzlsvdzxdbqfr5gl9f702ffedbxib" name="facebook-domain-verification"/>
-<script async="" src="https://app.callgear.ae/static/cs.min.js?k=5S98MI01BB_zbhrd5BQPqM0NFc0pnv4C" type="text/javascript"></script><script>(function () {
-  try {
-    const base = "https://atozautospares.com";
-    const searchLanding = base + "/search/";
-
-    // Brands with URLs
-    const BRANDS = [
-      { name: "Rolls‑Royce",    url: `${base}/rolls-royce-parts/` },
-      { name: "Ferrari",        url: `${base}/ferrari-parts/` },
-      { name: "BMW",            url: `${base}/bmw-parts/` },
-      { name: "McLaren",        url: `${base}/mclaren-parts/` },
-      { name: "Porsche",        url: `${base}/porsche-parts/` },
-      { name: "Audi",           url: `${base}/audi-parts/` },
-      { name: "GMC",            url: `${base}/gmc-parts/` },
-      { name: "Bugatti",        url: `${base}/bugatti-parts/` },
-      { name: "Maserati",       url: `${base}/maserati-parts/` },
-      { name: "Volkswagen",     url: `${base}/volkswagen-parts/` },
-      { name: "Lamborghini",    url: `${base}/lamborghini-parts/` },
-      { name: "Jaguar",         url: `${base}/jaguar-parts/` },
-      { name: "Chevrolet",      url: `${base}/chevrolet-parts/` },
-      { name: "Ford",           url: `${base}/ford-parts/` },
-      { name: "Nissan",         url: `${base}/nissan-parts/` },
-      { name: "Tesla",          url: `${base}/tesla-parts/` }
-    ];
-
-    // Main parts categories with URLs
-    const MAINS = [
-      { name: "AC Compressor",   url: `${base}/ac-compressor/` },
-      { name: "Engine Parts",    url: `${base}/engine-parts/` },
-      { name: "Gearbox Parts",   url: `${base}/gearbox-parts/` },
-      { name: "Clutch Kit",      url: `${base}/clutch-kit/` },
-      { name: "Electric Parts",  url: `${base}/electric-parts/` },
-      { name: "Steering",        url: `${base}/steering-parts/` },
-      { name: "Engine Oil Filter", url: `${base}/engine-oil-filter/` },
-      { name: "Engine Oil",      url: `${base}/original-engine-oil/` },
-      { name: "Brakes",          url: `${base}/brakes/` },
-      { name: "Tyres",           url: `${base}/tyres/` },
-      { name: "Radiators",       url: `${base}/radiators/` },
-      { name: "Car Battery",     url: `${base}/car-battery/` },
-      { name: "Spark Plug",      url: `${base}/spark-plug/` },
-      { name: "Alternator Assy", url: `${base}/alternator-assy/` },
-      { name: "Starter Motor",   url: `${base}/starter-motor/` },
-      { name: "Gaskets",         url: `${base}/gaskets/` },
-      { name: "Wipers",          url: `${base}/wipers/` },
-      { name: "Sensors",         url: `${base}/sensors/` }
-    ];
-
-    // Normalize the search query (sanitize)
-    function normalize(q) {
-      if (!q) return "";
-      try { q = decodeURIComponent(q); } catch (e) { console.error("[search] Error decoding query:", e); }
-      q = q.replace(/\+/g, " ").trim();
-      q = q.replace(/\s+/g, " ").toLowerCase();
-      return q;
-    }
-
-    // Escape special characters for regex
-    function escapeRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
-
-    // Match query partially (allow for partial matches for brands and parts)
-    function findMatchUrl(rawQuery) {
-      const q = normalize(rawQuery);
-      if (!q) return null;
-
-      console.log("[search] Normalized Query:", q);
-
-      // First, check brands
-      for (const b of BRANDS) {
-        const re = new RegExp(escapeRe(b.name.toLowerCase()), "i");
-        if (re.test(q)) {
-          console.log("[search] Brand match found:", b.name);
-          return b.url;
-        }
-      }
-
-      // Then, check parts categories (MAINS)
-      for (const m of MAINS) {
-        const re = new RegExp(escapeRe(m.name.toLowerCase()), "i");
-        if (re.test(q)) {
-          console.log("[search] Parts match found:", m.name);
-          return m.url;
-        }
-      }
-
-      // Fallback: match based on individual words in the query (partial matches)
-      const words = q.split(/\s+/).filter(w => w.length > 2);
-      for (const w of words) {
-        for (const b of BRANDS) if (b.name.toLowerCase().includes(w)) return b.url;
-        for (const m of MAINS) if (m.name.toLowerCase().includes(w)) return m.url;
-      }
-
-      console.log("[search] No match found for query:", q);
-      return null;
-    }
-
-    // Ensure session storage is updated to prevent repeated redirects
-    function ensureSessionFor(q) {
-      const prev = sessionStorage.getItem("redirected_for");
-      const nq = normalize(q);
-      if (prev && prev !== nq) sessionStorage.removeItem("redirected_for");
-    }
-
-    // Safe redirect with session tracking
-    function safeRedirectTo(url, query) {
-      const nq = normalize(query);
-      try {
-        sessionStorage.setItem("redirected_for", nq);
-      } catch (e) {}
-      window.location.href = url;
-    }
-
-    // Main interception logic for search
-    document.addEventListener("DOMContentLoaded", () => {
-      const searchInput = document.querySelector('#is-search-input-51, input[name="s"], input[name="q"], .wpforms-field input[type="text"], input[type="search"]');
-      if (!searchInput) return;
-
-      const searchForm = searchInput.form || searchInput.closest("form");
-      if (!searchForm) return;
-
-      // Handle search form submission
-      searchForm.addEventListener("submit", ev => {
-        ev.preventDefault();
-        const raw = searchInput.value;
-        const qnorm = normalize(raw);
-        if (!qnorm) return;
-        ensureSessionFor(qnorm);
-
-        if (sessionStorage.getItem("redirected-for") === qnorm) return;
-
-        const targetUrl = findMatchUrl(qnorm);
-        if (targetUrl) safeRedirectTo(targetUrl, qnorm);
-        else safeRedirectTo(`${searchLanding}?q=${encodeURIComponent(qnorm)}`, qnorm);
-      });
-
-      // Intercept click events on search icon/button
-      document.addEventListener("click", e => {
-        const target = e.target;
-        if (!target) return;
-
-        const isBtn = target.matches('button[type="submit"], button.search, button.icon-search, .search-submit, .search-icon');
-        if (!isBtn) return;
-
-        const raw = searchInput.value || "";
-        const qnorm = normalize(raw);
-        if (!qnorm) return;
-        e.preventDefault();
-        ensureSessionFor(qnorm);
-
-        if (sessionStorage.getItem("redirected-for") === qnorm) return;
-
-        const targetUrl = findMatchUrl(qnorm);
-        if (targetUrl) safeRedirectTo(targetUrl, qnorm);
-        else safeRedirectTo(`${searchLanding}?q=${encodeURIComponent(qnorm)}`, qnorm);
-      }, true);
-    });
-
-  } catch (err) {
-    console.error("[search] Error:", err);
-  }
-})();
+<script async="" src="https://app.callgear.ae/static/cs.min.js?k=5S98MI01BB_zbhrd5BQPqM0NFc0pnv4C" type="text/javascript"></script><script>(function () {
+
+  try {
+
+    const base = "https://atozautospares.com";
+
+    const searchLanding = base + "/search/";
+
+
+
+    // Brands with URLs
+
+    const BRANDS = [
+
+      { name: "Rolls‑Royce",    url: `${base}/rolls-royce-parts/` },
+
+      { name: "Ferrari",        url: `${base}/ferrari-parts/` },
+
+      { name: "BMW",            url: `${base}/bmw-parts/` },
+
+      { name: "McLaren",        url: `${base}/mclaren-parts/` },
+
+      { name: "Porsche",        url: `${base}/porsche-parts/` },
+
+      { name: "Audi",           url: `${base}/audi-parts/` },
+
+      { name: "GMC",            url: `${base}/gmc-parts/` },
+
+      { name: "Bugatti",        url: `${base}/bugatti-parts/` },
+
+      { name: "Maserati",       url: `${base}/maserati-parts/` },
+
+      { name: "Volkswagen",     url: `${base}/volkswagen-parts/` },
+
+      { name: "Lamborghini",    url: `${base}/lamborghini-parts/` },
+
+      { name: "Jaguar",         url: `${base}/jaguar-parts/` },
+
+      { name: "Chevrolet",      url: `${base}/chevrolet-parts/` },
+
+      { name: "Ford",           url: `${base}/ford-parts/` },
+
+      { name: "Nissan",         url: `${base}/nissan-parts/` },
+
+      { name: "Tesla",          url: `${base}/tesla-parts/` }
+
+    ];
+
+
+
+    // Main parts categories with URLs
+
+    const MAINS = [
+
+      { name: "AC Compressor",   url: `${base}/ac-compressor/` },
+      { name: "Gearbox Parts",   url: `${base}/gearbox-parts/` },
+
+      { name: "Clutch Kit",      url: `${base}/clutch-kit/` },
+
+      { name: "Electric Parts",  url: `${base}/electric-parts/` },
+
+      { name: "Steering",        url: `${base}/steering-parts/` },
+      { name: "Brakes",          url: `${base}/brakes/` },
+
+      { name: "Tyres",           url: `${base}/tyres/` },
+
+      { name: "Radiators",       url: `${base}/radiators/` },
+
+      { name: "Car Battery",     url: `${base}/car-battery/` },
+
+      { name: "Spark Plug",      url: `${base}/spark-plug/` },
+
+      { name: "Alternator Assy", url: `${base}/alternator-assy/` },
+
+      { name: "Starter Motor",   url: `${base}/starter-motor/` },
+
+      { name: "Gaskets",         url: `${base}/gaskets/` },
+
+      { name: "Wipers",          url: `${base}/wipers/` },
+
+      { name: "Sensors",         url: `${base}/sensors/` }
+
+    ];
+
+
+
+    // Normalize the search query (sanitize)
+
+    function normalize(q) {
+
+      if (!q) return "";
+
+      try { q = decodeURIComponent(q); } catch (e) { console.error("[search] Error decoding query:", e); }
+
+      q = q.replace(/\+/g, " ").trim();
+
+      q = q.replace(/\s+/g, " ").toLowerCase();
+
+      return q;
+
+    }
+
+
+
+    // Escape special characters for regex
+
+    function escapeRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+
+
+
+    // Match query partially (allow for partial matches for brands and parts)
+
+    function findMatchUrl(rawQuery) {
+
+      const q = normalize(rawQuery);
+
+      if (!q) return null;
+
+
+
+      console.log("[search] Normalized Query:", q);
+
+
+
+      // First, check brands
+
+      for (const b of BRANDS) {
+
+        const re = new RegExp(escapeRe(b.name.toLowerCase()), "i");
+
+        if (re.test(q)) {
+
+          console.log("[search] Brand match found:", b.name);
+
+          return b.url;
+
+        }
+
+      }
+
+
+
+      // Then, check parts categories (MAINS)
+
+      for (const m of MAINS) {
+
+        const re = new RegExp(escapeRe(m.name.toLowerCase()), "i");
+
+        if (re.test(q)) {
+
+          console.log("[search] Parts match found:", m.name);
+
+          return m.url;
+
+        }
+
+      }
+
+
+
+      // Fallback: match based on individual words in the query (partial matches)
+
+      const words = q.split(/\s+/).filter(w => w.length > 2);
+
+      for (const w of words) {
+
+        for (const b of BRANDS) if (b.name.toLowerCase().includes(w)) return b.url;
+
+        for (const m of MAINS) if (m.name.toLowerCase().includes(w)) return m.url;
+
+      }
+
+
+
+      console.log("[search] No match found for query:", q);
+
+      return null;
+
+    }
+
+
+
+    // Ensure session storage is updated to prevent repeated redirects
+
+    function ensureSessionFor(q) {
+
+      const prev = sessionStorage.getItem("redirected_for");
+
+      const nq = normalize(q);
+
+      if (prev && prev !== nq) sessionStorage.removeItem("redirected_for");
+
+    }
+
+
+
+    // Safe redirect with session tracking
+
+    function safeRedirectTo(url, query) {
+
+      const nq = normalize(query);
+
+      try {
+
+        sessionStorage.setItem("redirected_for", nq);
+
+      } catch (e) {}
+
+      window.location.href = url;
+
+    }
+
+
+
+    // Main interception logic for search
+
+    document.addEventListener("DOMContentLoaded", () => {
+
+      const searchInput = document.querySelector('#is-search-input-51, input[name="s"], input[name="q"], .wpforms-field input[type="text"], input[type="search"]');
+
+      if (!searchInput) return;
+
+
+
+      const searchForm = searchInput.form || searchInput.closest("form");
+
+      if (!searchForm) return;
+
+
+
+      // Handle search form submission
+
+      searchForm.addEventListener("submit", ev => {
+
+        ev.preventDefault();
+
+        const raw = searchInput.value;
+
+        const qnorm = normalize(raw);
+
+        if (!qnorm) return;
+
+        ensureSessionFor(qnorm);
+
+
+
+        if (sessionStorage.getItem("redirected-for") === qnorm) return;
+
+
+
+        const targetUrl = findMatchUrl(qnorm);
+
+        if (targetUrl) safeRedirectTo(targetUrl, qnorm);
+
+        else safeRedirectTo(`${searchLanding}?q=${encodeURIComponent(qnorm)}`, qnorm);
+
+      });
+
+
+
+      // Intercept click events on search icon/button
+
+      document.addEventListener("click", e => {
+
+        const target = e.target;
+
+        if (!target) return;
+
+
+
+        const isBtn = target.matches('button[type="submit"], button.search, button.icon-search, .search-submit, .search-icon');
+
+        if (!isBtn) return;
+
+
+
+        const raw = searchInput.value || "";
+
+        const qnorm = normalize(raw);
+
+        if (!qnorm) return;
+
+        e.preventDefault();
+
+        ensureSessionFor(qnorm);
+
+
+
+        if (sessionStorage.getItem("redirected-for") === qnorm) return;
+
+
+
+        const targetUrl = findMatchUrl(qnorm);
+
+        if (targetUrl) safeRedirectTo(targetUrl, qnorm);
+
+        else safeRedirectTo(`${searchLanding}?q=${encodeURIComponent(qnorm)}`, qnorm);
+
+      }, true);
+
+    });
+
+
+
+  } catch (err) {
+
+    console.error("[search] Error:", err);
+
+  }
+
+})();
+
 </script><link href="Auto Parts Supplier in Dubai _ All Car Brands _ High-Quality_files/themify-script.js" rel="prefetch"/><link as="script" fetchpriority="low" href="Auto Parts Supplier in Dubai _ All Car Brands _ High-Quality_files/themify-builder-script.js" rel="preload"/><link href="Auto Parts Supplier in Dubai _ All Car Brands _ High-Quality_files/themify-sidemenu.js" rel="prefetch"/><link href="Auto Parts Supplier in Dubai _ All Car Brands _ High-Quality_files/menu.js" rel="prefetch"/><link href="Auto Parts Supplier in Dubai _ All Car Brands _ High-Quality_files/accordion.js" rel="prefetch"/><style id="tf_gf_var_fonts_style">/* vietnamese */@font-face { font-family: 'Archivo'; font-style: italic; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; src: url(https://fonts.gstatic.com/s/archivo/v25/k3kSo8UDI-1M0wlSfdzYI2HEEaM.woff2) format('woff2'); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;}/* latin-ext */@font-face { font-family: 'Archivo'; font-style: italic; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; src: url(https://fonts.gstatic.com/s/archivo/v25/k3kSo8UDI-1M0wlSfdzYImHEEaM.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;}/* latin */@font-face { font-family: 'Archivo'; font-style: italic; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; src: url(https://fonts.gstatic.com/s/archivo/v25/k3kSo8UDI-1M0wlSfdzYLGHE.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}/* vietnamese */@font-face { font-family: 'Archivo'; font-style: normal; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; src: url(https://fonts.gstatic.com/s/archivo/v25/k3kQo8UDI-1M0wlSfdboLnnA.woff2) format('woff2'); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;}/* latin-ext */@font-face { font-family: 'Archivo'; font-style: normal; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; src: url(https://fonts.gstatic.com/s/archivo/v25/k3kQo8UDI-1M0wlSfdfoLnnA.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;}/* latin */@font-face { font-family: 'Archivo'; font-style: normal; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; src: url(https://fonts.gstatic.com/s/archivo/v25/k3kQo8UDI-1M0wlSfdnoLg.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}/* cyrillic-ext */@font-face { font-family: 'Open Sans'; font-style: italic; font-weight: 300 800; font-stretch: 75% 100%; font-display: swap; src: url(https://fonts.gstatic.com/s/opensans/v44/mem6YaGs126MiZpBA-UFUK0Udc1UAw.woff2) format('woff2'); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}/* cyrillic */@font-face { font-family: 'Open Sans'; font-style: italic; font-weight: 300 800; font-stretch: 75% 100%; font-display: swap; src: url(https://fonts.gstatic.com/s/opensans/v44/mem6YaGs126MiZpBA-UFUK0ddc1UAw.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}/* greek-ext */@font-face { font-family: 'Open Sans'; font-style: italic; font-weight: 300 800; font-stretch: 75% 100%; font-display: swap; src: url(https://fonts.gstatic.com/s/opensans/v44/mem6YaGs126MiZpBA-UFUK0Vdc1UAw.woff2) format('woff2'); unicode-range: U+1F00-1FFF;}/* greek */@font-face { font-family: 'Open Sans'; font-style: italic; font-weight: 300 800; font-stretch: 75% 100%; font-display: swap; src: url(https://fonts.gstatic.com/s/opensans/v44/mem6YaGs126MiZpBA-UFUK0adc1UAw.woff2) format('woff2'); unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;}/* hebrew */@font-face { font-family: 'Open Sans'; font-style: italic; font-weight: 300 800; font-stretch: 75% 100%; font-display: swap; src: url(https://fonts.gstatic.com/s/opensans/v44/mem6YaGs126MiZpBA-UFUK0bdc1UAw.woff2) format('woff2'); unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;}/* math */@font-face { font-family: 'Open Sans'; font-style: italic; font-weight: 300 800; font-stretch: 75% 100%; font-display: swap; src: url(https://fonts.gstatic.com/s/opensans/v44/mem6YaGs126MiZpBA-UFUK1ldc1UAw.woff2) format('woff2'); unicode-range: U+0302-0303, U+0305, U+0307-0308, U+0310, U+0312, U+0315, U+031A, U+0326-0327, U+032C, U+032F-0330, U+0332-0333, U+0338, U+033A, U+0346, U+034D, U+0391-03A1, U+03A3-03A9, U+03B1-03C9, U+03D1, U+03D5-03D6, U+03F0-03F1, U+03F4-03F5, U+2016-2017, U+2034-2038, U+203C, U+2040, U+2043, U+2047, U+2050, U+2057, U+205F, U+2070-2071, U+2074-208E, U+2090-209C, U+20D0-20DC, U+20E1, U+20E5-20EF, U+2100-2112, U+2114-2115, U+2117-2121, U+2123-214F, U+2190, U+2192, U+2194-21AE, U+21B0-21E5, U+21F1-21F2, U+21F4-2211, U+2213-2214, U+2216-22FF, U+2308-230B, U+2310, U+2319, U+231C-2321, U+2336-237A, U+237C, U+2395, U+239B-23B7, U+23D0, U+23DC-23E1, U+2474-2475, U+25AF, U+25B3, U+25B7, U+25BD, U+25C1, U+25CA, U+25CC, U+25FB, U+266D-266F, U+27C0-27FF, U+2900-2AFF, U+2B0E-2B11, U+2B30-2B4C, U+2BFE, U+3030, U+FF5B, U+FF5D, U+1D400-1D7FF, U+1EE00-1EEFF;}/* symbols */@font-face { font-family: 'Open Sans'; font-style: italic; font-weight: 300 800; font-stretch: 75% 100%; font-display: swap; src: url(https://fonts.gstatic.com/s/opensans/v44/mem6YaGs126MiZpBA-UFUK13dc1UAw.woff2) format('woff2'); unicode-range: U+0001-000C, U+000E-001F, U+007F-009F, U+20DD-20E0, U+20E2-20E4, U+2150-218F, U+2190, U+2192, U+2194-2199, U+21AF, U+21E6-21F0, U+21F3, U+2218-2219, U+2299, U+22C4-22C6, U+2300-243F, U+2440-244A, U+2460-24FF, U+25A0-27BF, U+2800-28FF, U+2921-2922, U+2981, U+29BF, U+29EB, U+2B00-2BFF, U+4DC0-4DFF, U+FFF9-FFFB, U+10140-1018E, U+10190-1019C, U+101A0, U+101D0-101FD, U+102E0-102FB, U+10E60-10E7E, U+1D2C0-1D2D3, U+1D2E0-1D37F, U+1F000-1F0FF, U+1F100-1F1AD, U+1F1E6-1F1FF, U+1F30D-1F30F, U+1F315, U+1F31C, U+1F31E, U+1F320-1F32C, U+1F336, U+1F378, U+1F37D, U+1F382, U+1F393-1F39F, U+1F3A7-1F3A8, U+1F3AC-1F3AF, U+1F3C2, U+1F3C4-1F3C6, U+1F3CA-1F3CE, U+1F3D4-1F3E0, U+1F3ED, U+1F3F1-1F3F3, U+1F3F5-1F3F7, U+1F408, U+1F415, U+1F41F, U+1F426, U+1F43F, U+1F441-1F442, U+1F444, U+1F446-1F449, U+1F44C-1F44E, U+1F453, U+1F46A, U+1F47D, U+1F4A3, U+1F4B0, U+1F4B3, U+1F4B9, U+1F4BB, U+1F4BF, U+1F4C8-1F4CB, U+1F4D6, U+1F4DA, U+1F4DF, U+1F4E3-1F4E6, U+1F4EA-1F4ED, U+1F4F7, U+1F4F9-1F4FB, U+1F4FD-1F4FE, U+1F503, U+1F507-1F50B, U+1F50D, U+1F512-1F513, U+1F53E-1F54A, U+1F54F-1F5FA, U+1F610, U+1F650-1F67F, U+1F687, U+1F68D, U+1F691, U+1F694, U+1F698, U+1F6AD, U+1F6B2, U+1F6B9-1F6BA, U+1F6BC, U+1F6C6-1F6CF, U+1F6D3-1F6D7, U+1F6E0-1F6EA, U+1F6F0-1F6F3, U+1F6F7-1F6FC, U+1F700-1F7FF, U+1F800-1F80B, U+1F810-1F847, U+1F850-1F859, U+1F860-1F887, U+1F890-1F8AD, U+1F8B0-1F8BB, U+1F8C0-1F8C1, U+1F900-1F90B, U+1F93B, U+1F946, U+1F984, U+1F996, U+1F9E9, U+1FA00-1FA6F, U+1FA70-1FA7C, U+1FA80-1FA89, U+1FA8F-1FAC6, U+1FACE-1FADC, U+1FADF-1FAE9, U+1FAF0-1FAF8, U+1FB00-1FBFF;}/* vietnamese */@font-face { font-family: 'Open Sans'; font-style: italic; font-weight: 300 800; font-stretch: 75% 100%; font-display: swap; src: url(https://fonts.gstatic.com/s/opensans/v44/mem6YaGs126MiZpBA-UFUK0Wdc1UAw.woff2) format('woff2'); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;}/* latin-ext */@font-face { font-family: 'Open Sans'; font-style: italic; font-weight: 300 800; font-stretch: 75% 100%; font-display: swap; src: url(https://fonts.gstatic.com/s/opensans/v44/mem6YaGs126MiZpBA-UFUK0Xdc1UAw.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;}/* latin */@font-face { font-family: 'Open Sans'; font-style: italic; font-weight: 300 800; font-stretch: 75% 100%; font-display: swap; src: url(https://fonts.gstatic.com/s/opensans/v44/mem6YaGs126MiZpBA-UFUK0Zdc0.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}/* cyrillic-ext */@font-face { font-family: 'Open Sans'; font-style: normal; font-weight: 300 800; font-stretch: 75% 100%; font-display: swap; src: url(https://fonts.gstatic.com/s/opensans/v44/mem8YaGs126MiZpBA-UFWJ0bbck.woff2) format('woff2'); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}/* cyrillic */@font-face { font-family: 'Open Sans'; font-style: normal; font-weight: 300 800; font-stretch: 75% 100%; font-display: swap; src: url(https://fonts.gstatic.com/s/opensans/v44/mem8YaGs126MiZpBA-UFUZ0bbck.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}/* greek-ext */@font-face { font-family: 'Open Sans'; font-style: normal; font-weight: 300 800; font-stretch: 75% 100%; font-display: swap; src: url(https://fonts.gstatic.com/s/opensans/v44/mem8YaGs126MiZpBA-UFWZ0bbck.woff2) format('woff2'); unicode-range: U+1F00-1FFF;}/* greek */@font-face { font-family: 'Open Sans'; font-style: normal; font-weight: 300 800; font-stretch: 75% 100%; font-display: swap; src: url(https://fonts.gstatic.com/s/opensans/v44/mem8YaGs126MiZpBA-UFVp0bbck.woff2) format('woff2'); unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;}/* hebrew */@font-face { font-family: 'Open Sans'; font-style: normal; font-weight: 300 800; font-stretch: 75% 100%; font-display: swap; src: url(https://fonts.gstatic.com/s/opensans/v44/mem8YaGs126MiZpBA-UFV50bbck.woff2) format('woff2'); unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;}/* math */@font-face { font-family: 'Open Sans'; font-style: normal; font-weight: 300 800; font-stretch: 75% 100%; font-display: swap; src: url(https://fonts.gstatic.com/s/opensans/v44/mem8YaGs126MiZpBA-UFKZ0bbck.woff2) format('woff2'); unicode-range: U+0302-0303, U+0305, U+0307-0308, U+0310, U+0312, U+0315, U+031A, U+0326-0327, U+032C, U+032F-0330, U+0332-0333, U+0338, U+033A, U+0346, U+034D, U+0391-03A1, U+03A3-03A9, U+03B1-03C9, U+03D1, U+03D5-03D6, U+03F0-03F1, U+03F4-03F5, U+2016-2017, U+2034-2038, U+203C, U+2040, U+2043, U+2047, U+2050, U+2057, U+205F, U+2070-2071, U+2074-208E, U+2090-209C, U+20D0-20DC, U+20E1, U+20E5-20EF, U+2100-2112, U+2114-2115, U+2117-2121, U+2123-214F, U+2190, U+2192, U+2194-21AE, U+21B0-21E5, U+21F1-21F2, U+21F4-2211, U+2213-2214, U+2216-22FF, U+2308-230B, U+2310, U+2319, U+231C-2321, U+2336-237A, U+237C, U+2395, U+239B-23B7, U+23D0, U+23DC-23E1, U+2474-2475, U+25AF, U+25B3, U+25B7, U+25BD, U+25C1, U+25CA, U+25CC, U+25FB, U+266D-266F, U+27C0-27FF, U+2900-2AFF, U+2B0E-2B11, U+2B30-2B4C, U+2BFE, U+3030, U+FF5B, U+FF5D, U+1D400-1D7FF, U+1EE00-1EEFF;}/* symbols */@font-face { font-family: 'Open Sans'; font-style: normal; font-weight: 300 800; font-stretch: 75% 100%; font-display: swap; src: url(https://fonts.gstatic.com/s/opensans/v44/mem8YaGs126MiZpBA-UFO50bbck.woff2) format('woff2'); unicode-range: U+0001-000C, U+000E-001F, U+007F-009F, U+20DD-20E0, U+20E2-20E4, U+2150-218F, U+2190, U+2192, U+2194-2199, U+21AF, U+21E6-21F0, U+21F3, U+2218-2219, U+2299, U+22C4-22C6, U+2300-243F, U+2440-244A, U+2460-24FF, U+25A0-27BF, U+2800-28FF, U+2921-2922, U+2981, U+29BF, U+29EB, U+2B00-2BFF, U+4DC0-4DFF, U+FFF9-FFFB, U+10140-1018E, U+10190-1019C, U+101A0, U+101D0-101FD, U+102E0-102FB, U+10E60-10E7E, U+1D2C0-1D2D3, U+1D2E0-1D37F, U+1F000-1F0FF, U+1F100-1F1AD, U+1F1E6-1F1FF, U+1F30D-1F30F, U+1F315, U+1F31C, U+1F31E, U+1F320-1F32C, U+1F336, U+1F378, U+1F37D, U+1F382, U+1F393-1F39F, U+1F3A7-1F3A8, U+1F3AC-1F3AF, U+1F3C2, U+1F3C4-1F3C6, U+1F3CA-1F3CE, U+1F3D4-1F3E0, U+1F3ED, U+1F3F1-1F3F3, U+1F3F5-1F3F7, U+1F408, U+1F415, U+1F41F, U+1F426, U+1F43F, U+1F441-1F442, U+1F444, U+1F446-1F449, U+1F44C-1F44E, U+1F453, U+1F46A, U+1F47D, U+1F4A3, U+1F4B0, U+1F4B3, U+1F4B9, U+1F4BB, U+1F4BF, U+1F4C8-1F4CB, U+1F4D6, U+1F4DA, U+1F4DF, U+1F4E3-1F4E6, U+1F4EA-1F4ED, U+1F4F7, U+1F4F9-1F4FB, U+1F4FD-1F4FE, U+1F503, U+1F507-1F50B, U+1F50D, U+1F512-1F513, U+1F53E-1F54A, U+1F54F-1F5FA, U+1F610, U+1F650-1F67F, U+1F687, U+1F68D, U+1F691, U+1F694, U+1F698, U+1F6AD, U+1F6B2, U+1F6B9-1F6BA, U+1F6BC, U+1F6C6-1F6CF, U+1F6D3-1F6D7, U+1F6E0-1F6EA, U+1F6F0-1F6F3, U+1F6F7-1F6FC, U+1F700-1F7FF, U+1F800-1F80B, U+1F810-1F847, U+1F850-1F859, U+1F860-1F887, U+1F890-1F8AD, U+1F8B0-1F8BB, U+1F8C0-1F8C1, U+1F900-1F90B, U+1F93B, U+1F946, U+1F984, U+1F996, U+1F9E9, U+1FA00-1FA6F, U+1FA70-1FA7C, U+1FA80-1FA89, U+1FA8F-1FAC6, U+1FACE-1FADC, U+1FADF-1FAE9, U+1FAF0-1FAF8, U+1FB00-1FBFF;}/* vietnamese */@font-face { font-family: 'Open Sans'; font-style: normal; font-weight: 300 800; font-stretch: 75% 100%; font-display: swap; src: url(https://fonts.gstatic.com/s/opensans/v44/mem8YaGs126MiZpBA-UFWp0bbck.woff2) format('woff2'); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;}/* latin-ext */@font-face { font-family: 'Open Sans'; font-style: normal; font-weight: 300 800; font-stretch: 75% 100%; font-display: swap; src: url(https://fonts.gstatic.com/s/opensans/v44/mem8YaGs126MiZpBA-UFW50bbck.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;}/* latin */@font-face { font-family: 'Open Sans'; font-style: normal; font-weight: 300 800; font-stretch: 75% 100%; font-display: swap; src: url(https://fonts.gstatic.com/s/opensans/v44/mem8YaGs126MiZpBA-UFVZ0b.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}</style><style id="tf_gf_fonts_style">@font-face{font-family:'Poppins';font-style:italic;font-display:swap;src:url(https://atozautospares.com/wp-content/uploads/2025/10/pxiGyp8kv8JHgFVrJJLucXtAKPY.woff2) format("woff2");unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;}@font-face{font-family:'Poppins';font-style:italic;font-display:swap;src:url(https://atozautospares.com/wp-content/uploads/2025/10/pxiGyp8kv8JHgFVrJJLufntAKPY.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Poppins';font-style:italic;font-display:swap;src:url(https://atozautospares.com/wp-content/uploads/2025/10/pxiGyp8kv8JHgFVrJJLucHtA.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}@font-face{font-family:'Poppins';font-style:italic;font-weight:700;font-display:swap;src:url(https://atozautospares.com/wp-content/uploads/2025/10/pxiDyp8kv8JHgFVrJJLmy15VFteOcEg.woff2) format("woff2");unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;}@font-face{font-family:'Poppins';font-style:italic;font-weight:700;font-display:swap;src:url(https://atozautospares.com/wp-content/uploads/2025/10/pxiDyp8kv8JHgFVrJJLmy15VGdeOcEg.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Poppins';font-style:italic;font-weight:700;font-display:swap;src:url(https://atozautospares.com/wp-content/uploads/2025/10/pxiDyp8kv8JHgFVrJJLmy15VF9eO.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}@font-face{font-family:'Poppins';font-display:swap;src:url(https://atozautospares.com/wp-content/uploads/2025/10/pxiEyp8kv8JHgFVrJJbecmNE.woff2) format("woff2");unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;}@font-face{font-family:'Poppins';font-display:swap;src:url(https://atozautospares.com/wp-content/uploads/2025/10/pxiEyp8kv8JHgFVrJJnecmNE.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Poppins';font-display:swap;src:url(https://atozautospares.com/wp-content/uploads/2025/10/pxiEyp8kv8JHgFVrJJfecg.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}@font-face{font-family:'Poppins';font-weight:700;font-display:swap;src:url(https://atozautospares.com/wp-content/uploads/2025/10/pxiByp8kv8JHgFVrLCz7Z11lFc-K.woff2) format("woff2");unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;}@font-face{font-family:'Poppins';font-weight:700;font-display:swap;src:url(https://atozautospares.com/wp-content/uploads/2025/10/pxiByp8kv8JHgFVrLCz7Z1JlFc-K.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Poppins';font-weight:700;font-display:swap;src:url(https://atozautospares.com/wp-content/uploads/2025/10/pxiByp8kv8JHgFVrLCz7Z1xlFQ.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}@font-face{font-family:'Public Sans';font-style:italic;font-display:swap;src:url(https://atozautospares.com/wp-content/uploads/2025/10/ijwTs572Xtc6ZYQws9YVwnNDTJPax9k0.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;}@font-face{font-family:'Public Sans';font-style:italic;font-display:swap;src:url(https://atozautospares.com/wp-content/uploads/2025/10/ijwTs572Xtc6ZYQws9YVwnNDTJLax9k0.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Public Sans';font-style:italic;font-display:swap;src:url(https://atozautospares.com/wp-content/uploads/2025/10/ijwTs572Xtc6ZYQws9YVwnNDTJzaxw.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}@font-face{font-family:'Public Sans';font-style:italic;font-weight:600;font-display:swap;src:url(https://atozautospares.com/wp-content/uploads/2025/10/ijwTs572Xtc6ZYQws9YVwnNDTJPax9k0.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;}@font-face{font-family:'Public Sans';font-style:italic;font-weight:600;font-display:swap;src:url(https://atozautospares.com/wp-content/uploads/2025/10/ijwTs572Xtc6ZYQws9YVwnNDTJLax9k0.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Public Sans';font-style:italic;font-weight:600;font-display:swap;src:url(https://atozautospares.com/wp-content/uploads/2025/10/ijwTs572Xtc6ZYQws9YVwnNDTJzaxw.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}@font-face{font-family:'Public Sans';font-style:italic;font-weight:700;font-display:swap;src:url(https://atozautospares.com/wp-content/uploads/2025/10/ijwTs572Xtc6ZYQws9YVwnNDTJPax9k0.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;}@font-face{font-family:'Public Sans';font-style:italic;font-weight:700;font-display:swap;src:url(https://atozautospares.com/wp-content/uploads/2025/10/ijwTs572Xtc6ZYQws9YVwnNDTJLax9k0.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Public Sans';font-style:italic;font-weight:700;font-display:swap;src:url(https://atozautospares.com/wp-content/uploads/2025/10/ijwTs572Xtc6ZYQws9YVwnNDTJzaxw.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}@font-face{font-family:'Public Sans';font-display:swap;src:url(https://atozautospares.com/wp-content/uploads/2025/10/ijwRs572Xtc6ZYQws9YVwnNJfJ7Cww.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;}@font-face{font-family:'Public Sans';font-display:swap;src:url(https://atozautospares.com/wp-content/uploads/2025/10/ijwRs572Xtc6ZYQws9YVwnNIfJ7Cww.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Public Sans';font-display:swap;src:url(https://atozautospares.com/wp-content/uploads/2025/10/ijwRs572Xtc6ZYQws9YVwnNGfJ4.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}@font-face{font-family:'Public Sans';font-weight:600;font-display:swap;src:url(https://atozautospares.com/wp-content/uploads/2025/10/ijwRs572Xtc6ZYQws9YVwnNJfJ7Cww.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;}@font-face{font-family:'Public Sans';font-weight:600;font-display:swap;src:url(https://atozautospares.com/wp-content/uploads/2025/10/ijwRs572Xtc6ZYQws9YVwnNIfJ7Cww.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Public Sans';font-weight:600;font-display:swap;src:url(https://atozautospares.com/wp-content/uploads/2025/10/ijwRs572Xtc6ZYQws9YVwnNGfJ4.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}@font-face{font-family:'Public Sans';font-weight:700;font-display:swap;src:url(https://atozautospares.com/wp-content/uploads/2025/10/ijwRs572Xtc6ZYQws9YVwnNJfJ7Cww.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;}@font-face{font-family:'Public Sans';font-weight:700;font-display:swap;src:url(https://atozautospares.com/wp-content/uploads/2025/10/ijwRs572Xtc6ZYQws9YVwnNIfJ7Cww.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Public Sans';font-weight:700;font-display:swap;src:url(https://atozautospares.com/wp-content/uploads/2025/10/ijwRs572Xtc6ZYQws9YVwnNGfJ4.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}@font-face{font-family:'Roboto Condensed';font-style:italic;font-display:swap;src:url(https://atozautospares.com/wp-content/uploads/2025/10/ieVj2ZhZI2eCN5jzbjEETS9weq8-19eLAgM9UvI.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;}@font-face{font-family:'Roboto Condensed';font-style:italic;font-display:swap;src:url(https://atozautospares.com/wp-content/uploads/2025/10/ieVj2ZhZI2eCN5jzbjEETS9weq8-19eLCwM9UvI.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;}@font-face{font-family:'Roboto Condensed';font-style:italic;font-display:swap;src:url(https://atozautospares.com/wp-content/uploads/2025/10/ieVj2ZhZI2eCN5jzbjEETS9weq8-19eLAwM9UvI.woff2) format("woff2");unicode-range:U+1F00-1FFF;}@font-face{font-family:'Roboto Condensed';font-style:italic;font-display:swap;src:url(https://atozautospares.com/wp-content/uploads/2025/10/ieVj2ZhZI2eCN5jzbjEETS9weq8-19eLDAM9UvI.woff2) format("woff2");unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;}@font-face{font-family:'Roboto Condensed';font-style:italic;font-display:swap;src:url(https://atozautospares.com/wp-content/uploads/2025/10/ieVj2ZhZI2eCN5jzbjEETS9weq8-19eLAAM9UvI.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;}@font-face{font-family:'Roboto Condensed';font-style:italic;font-display:swap;src:url(https://atozautospares.com/wp-content/uploads/2025/10/ieVj2ZhZI2eCN5jzbjEETS9weq8-19eLAQM9UvI.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Roboto Condensed';font-style:italic;font-display:swap;src:url(https://atozautospares.com/wp-content/uploads/2025/10/ieVj2ZhZI2eCN5jzbjEETS9weq8-19eLDwM9.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}@font-face{font-family:'Roboto Condensed';font-display:swap;src:url(https://atozautospares.com/wp-content/uploads/2025/10/ieVl2ZhZI2eCN5jzbjEETS9weq8-19-7DRs5.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;}@font-face{font-family:'Roboto Condensed';font-display:swap;src:url(https://atozautospares.com/wp-content/uploads/2025/10/ieVl2ZhZI2eCN5jzbjEETS9weq8-19a7DRs5.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;}@font-face{font-family:'Roboto Condensed';font-display:swap;src:url(https://atozautospares.com/wp-content/uploads/2025/10/ieVl2ZhZI2eCN5jzbjEETS9weq8-1967DRs5.woff2) format("woff2");unicode-range:U+1F00-1FFF;}@font-face{font-family:'Roboto Condensed';font-display:swap;src:url(https://atozautospares.com/wp-content/uploads/2025/10/ieVl2ZhZI2eCN5jzbjEETS9weq8-19G7DRs5.woff2) format("woff2");unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;}@font-face{font-family:'Roboto Condensed';font-display:swap;src:url(https://atozautospares.com/wp-content/uploads/2025/10/ieVl2ZhZI2eCN5jzbjEETS9weq8-1927DRs5.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;}@font-face{font-family:'Roboto Condensed';font-display:swap;src:url(https://atozautospares.com/wp-content/uploads/2025/10/ieVl2ZhZI2eCN5jzbjEETS9weq8-19y7DRs5.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Roboto Condensed';font-display:swap;src:url(https://atozautospares.com/wp-content/uploads/2025/10/ieVl2ZhZI2eCN5jzbjEETS9weq8-19K7DQ.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}@font-face{font-family:'Signika Negative';font-weight:700;font-display:swap;src:url(https://atozautospares.com/wp-content/uploads/2025/10/E21x_cfngu7HiRpPX3ZpNE4kY5zKSPmJXkF0VDD2RApATI3kvdlSuA.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;}@font-face{font-family:'Signika Negative';font-weight:700;font-display:swap;src:url(https://atozautospares.com/wp-content/uploads/2025/10/E21x_cfngu7HiRpPX3ZpNE4kY5zKSPmJXkF0VDD2RApATI3lvdlSuA.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Signika Negative';font-weight:700;font-display:swap;src:url(https://atozautospares.com/wp-content/uploads/2025/10/E21x_cfngu7HiRpPX3ZpNE4kY5zKSPmJXkF0VDD2RApATI3rvdk.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style><link as="style" fetchpriority="high" href="Auto Parts Supplier in Dubai _ All Car Brands _ High-Quality_files/themify-3830240102.css" rel="preload"/><link fetchpriority="high" href="Auto Parts Supplier in Dubai _ All Car Brands _ High-Quality_files/themify-3830240102.css" id="themify_concate-css" rel="stylesheet"/><link href="https://www.google-analytics.com" rel="preconnect"/><style id="tf-sv-root-vars">:root{--theme_rounded:12px;--theme_rounded_sm:10px;--theme_input_rounded:12px;--theme_btn_rounded:30px;--blue:#4d7de1;--brown:#a35004;--gray:#989797;--green:#4aab10;--light-blue:#bdd9fd;--light-green:#9bd611;--light-purple:#c1bafd;--orange:#ff9600;--pink:#feb4e4;--purple:#7a6bf8;--red:#e8311f;--yellow:#fff06c;}</style>
 <style id="wp-custom-css">
 
@@ -630,39 +792,7 @@ form.is-search-form button.is-search-submit {
 <span class="menu-module-burger-inner tf_inline_b tf_rel"></span>
 <span class="screen-reader-text">Menu</span>
 </a>
-<div class="module-menu-container"><ul class="ui tf_clearfix nav tf_rel tf_scrollbar transparent glossy" id="menu-burger-menu"><li class="astm-search-menu is-menu default is-first menu-item"><form action="https://atozautospares.com/" class="is-search-form is-form-style is-form-style-3 is-form-id-51 is-ajax-search" data-form-id="51" data-min-no-for-search="1" data-result-box-max-height="400" method="get" role="search"><label for="is-search-input-51"><span class="is-screen-reader-text">Search for:</span><input autocomplete="off" class="is-search-input" id="is-search-input-51" name="s" placeholder="Search by Part Name / Number ..." type="search" value=""/><span class="is-loader-image" style="display: none;background-image:url(https://atozautospares.com/wp-content/plugins/add-search-to-menu/public/images/spinner.gif);"></span></label><button class="is-search-submit" type="submit"><span class="is-screen-reader-text">Search Button</span><span class="is-search-icon"><svg aria-label="Search" focusable="false" viewbox="0 0 24 24" width="24px" xmlns="http://www.w3.org/2000/svg"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"></path></svg></span></button><input name="id" type="hidden" value="51"/><input name="post_type" type="hidden" value="page"/></form><div class="search-close"></div></li><li class="menu-item-page-241 menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-6578" id="menu-item-6578"><a href="engine-parts.html">Engine Parts<span class="child-arrow closed" tabindex="-1"></span></a>
-<ul class="sub-menu">
-<li class="menu-item-page-3778 menu-item menu-item-type-post_type menu-item-object-page menu-item-6580 menu-page-3778-parent-6578" id="menu-item-6580"><a href="alternator-assy.html">Alternator Assy</a></li>
-<li class="menu-item-page-3964 menu-item menu-item-type-post_type menu-item-object-page menu-item-6651 menu-page-3964-parent-6578" id="menu-item-6651"><a href="automotive-oil-pump.html">Automotive Oil Pump</a></li>
-<li class="menu-item-page-3996 menu-item menu-item-type-post_type menu-item-object-page menu-item-13567 menu-page-3996-parent-6578" id="menu-item-13567"><a href="oil-pan-gasket.html">Oil Pan Gasket</a></li>
-<li class="menu-item-page-3980 menu-item menu-item-type-post_type menu-item-object-page menu-item-6663 menu-page-3980-parent-6578" id="menu-item-6663"><a href="belt-tensioner.html">Belt Tensioner</a></li>
-<li class="menu-item-page-3976 menu-item menu-item-type-post_type menu-item-object-page menu-item-6664 menu-page-3976-parent-6578" id="menu-item-6664"><a href="connecting-rod.html">Connecting Rod</a></li>
-<li class="menu-item-page-3992 menu-item menu-item-type-post_type menu-item-object-page menu-item-6581 menu-page-3992-parent-6578" id="menu-item-6581"><a href="engine-mounting.html">Engine Mounting</a></li>
-<li class="menu-item-page-3984 menu-item menu-item-type-post_type menu-item-object-page menu-item-6652 menu-page-3984-parent-6578" id="menu-item-6652"><a href="exhaust-intake-valve.html">Exhaust Intake Valve</a></li>
-<li class="menu-item-page-3978 menu-item menu-item-type-post_type menu-item-object-page menu-item-6582 menu-page-3978-parent-6578" id="menu-item-6582"><a href="engine-oil-cooler.html">Engine Oil Cooler</a></li>
-<li class="menu-item-page-3965 menu-item menu-item-type-post_type menu-item-object-page menu-item-6583 menu-page-3965-parent-6578" id="menu-item-6583"><a href="engine-oil-filter.html">Engine Oil Filter</a></li>
-<li class="menu-item-page-3966 menu-item menu-item-type-post_type menu-item-object-page menu-item-6584 menu-page-3966-parent-6578" id="menu-item-6584"><a href="engine-self-motor.html">Engine Self Motor</a></li>
-<li class="menu-item-page-4007 menu-item menu-item-type-post_type menu-item-object-page menu-item-6655 menu-page-4007-parent-6578" id="menu-item-6655"><a href="high-quality-piston.html">High Quality Piston</a></li>
-<li class="menu-item-page-3932 menu-item menu-item-type-post_type menu-item-object-page menu-item-6654 menu-page-3932-parent-6578" id="menu-item-6654"><a href="heavy-duty-engine-ignition.html">Heavy Duty Engine Ignition</a></li>
-<li class="menu-item-page-4000 menu-item menu-item-type-post_type menu-item-object-page menu-item-6656 menu-page-4000-parent-6578" id="menu-item-6656"><a href="main-bearing.html">Main Bearing</a></li>
-<li class="menu-item-page-4014 menu-item menu-item-type-post_type menu-item-object-page menu-item-6672 menu-page-4014-parent-6578" id="menu-item-6672"><a href="valve-cover-assembly.html">Valve Cover Assembly</a></li>
-<li class="menu-item-page-3986 menu-item menu-item-type-post_type menu-item-object-page menu-item-6659 menu-page-3986-parent-6578" id="menu-item-6659"><a href="oem-fuel-injector.html">OEM Fuel Injector</a></li>
-<li class="menu-item-page-3967 menu-item menu-item-type-post_type menu-item-object-page menu-item-6660 menu-page-3967-parent-6578" id="menu-item-6660"><a href="oem-timing-chain-set.html">OEM Timing Chain Set</a></li>
-<li class="menu-item-page-4013 menu-item menu-item-type-post_type menu-item-object-page menu-item-6661 menu-page-4013-parent-6578" id="menu-item-6661"><a href="original-engine-oil.html">Original Engine Oil</a></li>
-<li class="menu-item-page-4006 menu-item menu-item-type-post_type menu-item-object-page menu-item-6675 menu-page-4006-parent-6578" id="menu-item-6675"><a href="oil-pan-assembly.html">Oil pan assembly</a></li>
-<li class="menu-item-page-4016 menu-item menu-item-type-post_type menu-item-object-page menu-item-6658 menu-page-4016-parent-6578" id="menu-item-6658"><a href="oem-crankcase.html">OEM Crankcase</a></li>
-<li class="menu-item-page-3998 menu-item menu-item-type-post_type menu-item-object-page menu-item-6657 menu-page-3998-parent-6578" id="menu-item-6657"><a href="oem-crank-shaft.html">OEM Crank Shaft</a></li>
-<li class="menu-item-page-4005 menu-item menu-item-type-post_type menu-item-object-page menu-item-6662 menu-page-4005-parent-6578" id="menu-item-6662"><a href="original-valve-seal.html">Original Valve Seal</a></li>
-<li class="menu-item-page-4002 menu-item menu-item-type-post_type menu-item-object-page menu-item-6665 menu-page-4002-parent-6578" id="menu-item-6665"><a href="piston-rings.html">Piston Rings</a></li>
-<li class="menu-item-page-3994 menu-item menu-item-type-post_type menu-item-object-page menu-item-6666 menu-page-3994-parent-6578" id="menu-item-6666"><a href="rear-crank-seal.html">Rear Crank Seal</a></li>
-<li class="menu-item-page-2227 menu-item menu-item-type-post_type menu-item-object-page menu-item-6667 menu-page-2227-parent-6578" id="menu-item-6667"><a href="spark-plug.html">Spark Plug</a></li>
-<li class="menu-item-page-4015 menu-item menu-item-type-post_type menu-item-object-page menu-item-6671 menu-page-4015-parent-6578" id="menu-item-6671"><a href="timing-guide.html">Timing Guide</a></li>
-<li class="menu-item-page-3988 menu-item menu-item-type-post_type menu-item-object-page menu-item-6668 menu-page-3988-parent-6578" id="menu-item-6668"><a href="thrust-washer.html">Thrust Washer</a></li>
-<li class="menu-item-page-3990 menu-item menu-item-type-post_type menu-item-object-page menu-item-6669 menu-page-3990-parent-6578" id="menu-item-6669"><a href="timing-belt.html">Timing Belt</a></li>
-<li class="menu-item-page-3982 menu-item menu-item-type-post_type menu-item-object-page menu-item-6670 menu-page-3982-parent-6578" id="menu-item-6670"><a href="timing-chain-tensioner.html">Timing Chain Tensioner</a></li>
-<li class="menu-item-page-4004 menu-item menu-item-type-post_type menu-item-object-page menu-item-6673 menu-page-4004-parent-6578" id="menu-item-6673"><a href="valve-cover-gasket.html">Valve Cover Gasket</a></li>
-</ul>
-</li>
+<div class="module-menu-container"><ul class="ui tf_clearfix nav tf_rel tf_scrollbar transparent glossy" id="menu-burger-menu"><li class="astm-search-menu is-menu default is-first menu-item"><form action="https://atozautospares.com/" class="is-search-form is-form-style is-form-style-3 is-form-id-51 is-ajax-search" data-form-id="51" data-min-no-for-search="1" data-result-box-max-height="400" method="get" role="search"><label for="is-search-input-51"><span class="is-screen-reader-text">Search for:</span><input autocomplete="off" class="is-search-input" id="is-search-input-51" name="s" placeholder="Search by Part Name / Number ..." type="search" value=""/><span class="is-loader-image" style="display: none;background-image:url(https://atozautospares.com/wp-content/plugins/add-search-to-menu/public/images/spinner.gif);"></span></label><button class="is-search-submit" type="submit"><span class="is-screen-reader-text">Search Button</span><span class="is-search-icon"><svg aria-label="Search" focusable="false" viewbox="0 0 24 24" width="24px" xmlns="http://www.w3.org/2000/svg"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"></path></svg></span></button><input name="id" type="hidden" value="51"/><input name="post_type" type="hidden" value="page"/></form><div class="search-close"></div></li>
 <li class="menu-item-page-644 menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-6632" id="menu-item-6632"><a href="gearbox-parts.html">Gearbox Parts<span class="child-arrow closed" tabindex="-1"></span></a>
 <ul class="sub-menu">
 <li class="menu-item-page-4419 menu-item menu-item-type-post_type menu-item-object-page menu-item-6633 menu-page-4419-parent-6632" id="menu-item-6633"><a href="gear-oil.html">Gear Oil</a></li>
@@ -782,7 +912,7 @@ form.is-search-form button.is-search-submit {
 <li class="menu-item-page-3767 menu-item menu-item-type-post_type menu-item-object-page menu-item-6739 menu-page-3767-parent-6737" id="menu-item-6739"><a href="ev-power-inverter.html">EV Power Inverter</a></li>
 <li class="menu-item-page-3763 menu-item menu-item-type-post_type menu-item-object-page menu-item-6740 menu-page-3763-parent-6737" id="menu-item-6740"><a href="16v-lithium-battery.html">16v Lithium battery</a></li>
 <li class="menu-item-page-3926 menu-item menu-item-type-post_type menu-item-object-page menu-item-6741 menu-page-3926-parent-6737" id="menu-item-6741"><a href="air-bag-module.html">Air Bag Module</a></li>
-<li class="menu-item-page-3778 menu-item menu-item-type-post_type menu-item-object-page menu-item-6742 menu-page-3778-parent-6737" id="menu-item-6742"><a href="alternator-assy.html">Alternator Assy</a></li>
+
 <li class="menu-item-page-3784 menu-item menu-item-type-post_type menu-item-object-page menu-item-6743 menu-page-3784-parent-6737" id="menu-item-6743"><a href="auxiliary-battery.html">Auxiliary Battery</a></li>
 <li class="menu-item-page-3931 menu-item menu-item-type-post_type menu-item-object-page menu-item-6744 menu-page-3931-parent-6737" id="menu-item-6744"><a href="cas-module.html">Cas Module</a></li>
 <li class="menu-item-page-3929 menu-item menu-item-type-post_type menu-item-object-page menu-item-6745 menu-page-3929-parent-6737" id="menu-item-6745"><a href="headlight-module.html">Headlight Module</a></li>
@@ -853,7 +983,7 @@ form.is-search-form button.is-search-submit {
 <!-- module menu -->
 <div class="module module-menu tb_z5lc644 hide-mobile mobile-menu-slide" data-element-id="tb_z5lc644" data-lazy="1" data-menu-breakpoint="0" data-menu-style="mobile-menu-slide">
 <div class="module-menu-container"><ul class="ui tf_clearfix nav tf_rel tf_scrollbar transparent" id="menu-main-menu"><li class="menu-item-page-95 menu-item menu-item-type-post_type menu-item-object-page menu-item-home menu-item-856" id="menu-item-856"><a href="index.html">Home</a></li>
-<li class="menu-item-page-241 menu-item menu-item-type-post_type menu-item-object-page menu-item-859" id="menu-item-859"><a href="engine-parts.html">Engine Parts</a></li>
+
 <li class="menu-item-page-885 menu-item menu-item-type-post_type menu-item-object-page menu-item-10407" id="menu-item-10407"><a href="electric-parts.html">Electric Parts</a></li>
 <li class="menu-item-page-1839 menu-item menu-item-type-post_type menu-item-object-page menu-item-14012" id="menu-item-14012"><a href="brakes.html">Brakes</a></li>
 <li class="menu-item-page-10799 menu-item menu-item-type-post_type menu-item-object-page menu-item-14011" id="menu-item-14011"><a href="brands.html">Brands</a></li>
@@ -911,39 +1041,7 @@ form.is-search-form button.is-search-submit {
 <span class="menu-module-burger-inner tf_inline_b tf_rel"></span>
 <span class="screen-reader-text">Menu</span>
 </a>
-<div class="module-menu-container"><ul class="ui tf_clearfix nav tf_rel tf_scrollbar transparent" id="menu-burger-menu-1"><li class="astm-search-menu is-menu default is-first menu-item"><form action="https://atozautospares.com/" class="is-search-form is-form-style is-form-style-3 is-form-id-51 is-ajax-search" data-form-id="51" data-min-no-for-search="1" data-result-box-max-height="400" method="get" role="search"><label for="is-search-input-51"><span class="is-screen-reader-text">Search for:</span><input autocomplete="off" class="is-search-input" id="is-search-input-51" name="s" placeholder="Search by Part Name / Number ..." type="search" value=""/><span class="is-loader-image" style="display: none;background-image:url(https://atozautospares.com/wp-content/plugins/add-search-to-menu/public/images/spinner.gif);"></span></label><button class="is-search-submit" type="submit"><span class="is-screen-reader-text">Search Button</span><span class="is-search-icon"><svg aria-label="Search" focusable="false" viewbox="0 0 24 24" width="24px" xmlns="http://www.w3.org/2000/svg"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"></path></svg></span></button><input name="id" type="hidden" value="51"/><input name="post_type" type="hidden" value="page"/></form><div class="search-close"></div></li><li class="menu-item-page-241 menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-6578"><a href="engine-parts.html">Engine Parts<span class="child-arrow closed" tabindex="-1"></span></a>
-<ul class="sub-menu">
-<li class="menu-item-page-3778 menu-item menu-item-type-post_type menu-item-object-page menu-item-6580 menu-page-3778-parent-6578"><a href="alternator-assy.html">Alternator Assy</a></li>
-<li class="menu-item-page-3964 menu-item menu-item-type-post_type menu-item-object-page menu-item-6651 menu-page-3964-parent-6578"><a href="automotive-oil-pump.html">Automotive Oil Pump</a></li>
-<li class="menu-item-page-3996 menu-item menu-item-type-post_type menu-item-object-page menu-item-13567 menu-page-3996-parent-6578"><a href="oil-pan-gasket.html">Oil Pan Gasket</a></li>
-<li class="menu-item-page-3980 menu-item menu-item-type-post_type menu-item-object-page menu-item-6663 menu-page-3980-parent-6578"><a href="belt-tensioner.html">Belt Tensioner</a></li>
-<li class="menu-item-page-3976 menu-item menu-item-type-post_type menu-item-object-page menu-item-6664 menu-page-3976-parent-6578"><a href="connecting-rod.html">Connecting Rod</a></li>
-<li class="menu-item-page-3992 menu-item menu-item-type-post_type menu-item-object-page menu-item-6581 menu-page-3992-parent-6578"><a href="engine-mounting.html">Engine Mounting</a></li>
-<li class="menu-item-page-3984 menu-item menu-item-type-post_type menu-item-object-page menu-item-6652 menu-page-3984-parent-6578"><a href="exhaust-intake-valve.html">Exhaust Intake Valve</a></li>
-<li class="menu-item-page-3978 menu-item menu-item-type-post_type menu-item-object-page menu-item-6582 menu-page-3978-parent-6578"><a href="engine-oil-cooler.html">Engine Oil Cooler</a></li>
-<li class="menu-item-page-3965 menu-item menu-item-type-post_type menu-item-object-page menu-item-6583 menu-page-3965-parent-6578"><a href="engine-oil-filter.html">Engine Oil Filter</a></li>
-<li class="menu-item-page-3966 menu-item menu-item-type-post_type menu-item-object-page menu-item-6584 menu-page-3966-parent-6578"><a href="engine-self-motor.html">Engine Self Motor</a></li>
-<li class="menu-item-page-4007 menu-item menu-item-type-post_type menu-item-object-page menu-item-6655 menu-page-4007-parent-6578"><a href="high-quality-piston.html">High Quality Piston</a></li>
-<li class="menu-item-page-3932 menu-item menu-item-type-post_type menu-item-object-page menu-item-6654 menu-page-3932-parent-6578"><a href="heavy-duty-engine-ignition.html">Heavy Duty Engine Ignition</a></li>
-<li class="menu-item-page-4000 menu-item menu-item-type-post_type menu-item-object-page menu-item-6656 menu-page-4000-parent-6578"><a href="main-bearing.html">Main Bearing</a></li>
-<li class="menu-item-page-4014 menu-item menu-item-type-post_type menu-item-object-page menu-item-6672 menu-page-4014-parent-6578"><a href="valve-cover-assembly.html">Valve Cover Assembly</a></li>
-<li class="menu-item-page-3986 menu-item menu-item-type-post_type menu-item-object-page menu-item-6659 menu-page-3986-parent-6578"><a href="oem-fuel-injector.html">OEM Fuel Injector</a></li>
-<li class="menu-item-page-3967 menu-item menu-item-type-post_type menu-item-object-page menu-item-6660 menu-page-3967-parent-6578"><a href="oem-timing-chain-set.html">OEM Timing Chain Set</a></li>
-<li class="menu-item-page-4013 menu-item menu-item-type-post_type menu-item-object-page menu-item-6661 menu-page-4013-parent-6578"><a href="original-engine-oil.html">Original Engine Oil</a></li>
-<li class="menu-item-page-4006 menu-item menu-item-type-post_type menu-item-object-page menu-item-6675 menu-page-4006-parent-6578"><a href="oil-pan-assembly.html">Oil pan assembly</a></li>
-<li class="menu-item-page-4016 menu-item menu-item-type-post_type menu-item-object-page menu-item-6658 menu-page-4016-parent-6578"><a href="oem-crankcase.html">OEM Crankcase</a></li>
-<li class="menu-item-page-3998 menu-item menu-item-type-post_type menu-item-object-page menu-item-6657 menu-page-3998-parent-6578"><a href="oem-crank-shaft.html">OEM Crank Shaft</a></li>
-<li class="menu-item-page-4005 menu-item menu-item-type-post_type menu-item-object-page menu-item-6662 menu-page-4005-parent-6578"><a href="original-valve-seal.html">Original Valve Seal</a></li>
-<li class="menu-item-page-4002 menu-item menu-item-type-post_type menu-item-object-page menu-item-6665 menu-page-4002-parent-6578"><a href="piston-rings.html">Piston Rings</a></li>
-<li class="menu-item-page-3994 menu-item menu-item-type-post_type menu-item-object-page menu-item-6666 menu-page-3994-parent-6578"><a href="rear-crank-seal.html">Rear Crank Seal</a></li>
-<li class="menu-item-page-2227 menu-item menu-item-type-post_type menu-item-object-page menu-item-6667 menu-page-2227-parent-6578"><a href="spark-plug.html">Spark Plug</a></li>
-<li class="menu-item-page-4015 menu-item menu-item-type-post_type menu-item-object-page menu-item-6671 menu-page-4015-parent-6578"><a href="timing-guide.html">Timing Guide</a></li>
-<li class="menu-item-page-3988 menu-item menu-item-type-post_type menu-item-object-page menu-item-6668 menu-page-3988-parent-6578"><a href="thrust-washer.html">Thrust Washer</a></li>
-<li class="menu-item-page-3990 menu-item menu-item-type-post_type menu-item-object-page menu-item-6669 menu-page-3990-parent-6578"><a href="timing-belt.html">Timing Belt</a></li>
-<li class="menu-item-page-3982 menu-item menu-item-type-post_type menu-item-object-page menu-item-6670 menu-page-3982-parent-6578"><a href="timing-chain-tensioner.html">Timing Chain Tensioner</a></li>
-<li class="menu-item-page-4004 menu-item menu-item-type-post_type menu-item-object-page menu-item-6673 menu-page-4004-parent-6578"><a href="valve-cover-gasket.html">Valve Cover Gasket</a></li>
-</ul>
-</li>
+<div class="module-menu-container"><ul class="ui tf_clearfix nav tf_rel tf_scrollbar transparent" id="menu-burger-menu-1"><li class="astm-search-menu is-menu default is-first menu-item"><form action="https://atozautospares.com/" class="is-search-form is-form-style is-form-style-3 is-form-id-51 is-ajax-search" data-form-id="51" data-min-no-for-search="1" data-result-box-max-height="400" method="get" role="search"><label for="is-search-input-51"><span class="is-screen-reader-text">Search for:</span><input autocomplete="off" class="is-search-input" id="is-search-input-51" name="s" placeholder="Search by Part Name / Number ..." type="search" value=""/><span class="is-loader-image" style="display: none;background-image:url(https://atozautospares.com/wp-content/plugins/add-search-to-menu/public/images/spinner.gif);"></span></label><button class="is-search-submit" type="submit"><span class="is-screen-reader-text">Search Button</span><span class="is-search-icon"><svg aria-label="Search" focusable="false" viewbox="0 0 24 24" width="24px" xmlns="http://www.w3.org/2000/svg"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"></path></svg></span></button><input name="id" type="hidden" value="51"/><input name="post_type" type="hidden" value="page"/></form><div class="search-close"></div></li>
 <li class="menu-item-page-644 menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-6632"><a href="gearbox-parts.html">Gearbox Parts<span class="child-arrow closed" tabindex="-1"></span></a>
 <ul class="sub-menu">
 <li class="menu-item-page-4419 menu-item menu-item-type-post_type menu-item-object-page menu-item-6633 menu-page-4419-parent-6632"><a href="gear-oil.html">Gear Oil</a></li>
@@ -1063,7 +1161,7 @@ form.is-search-form button.is-search-submit {
 <li class="menu-item-page-3767 menu-item menu-item-type-post_type menu-item-object-page menu-item-6739 menu-page-3767-parent-6737"><a href="ev-power-inverter.html">EV Power Inverter</a></li>
 <li class="menu-item-page-3763 menu-item menu-item-type-post_type menu-item-object-page menu-item-6740 menu-page-3763-parent-6737"><a href="16v-lithium-battery.html">16v Lithium battery</a></li>
 <li class="menu-item-page-3926 menu-item menu-item-type-post_type menu-item-object-page menu-item-6741 menu-page-3926-parent-6737"><a href="air-bag-module.html">Air Bag Module</a></li>
-<li class="menu-item-page-3778 menu-item menu-item-type-post_type menu-item-object-page menu-item-6742 menu-page-3778-parent-6737"><a href="alternator-assy.html">Alternator Assy</a></li>
+
 <li class="menu-item-page-3784 menu-item menu-item-type-post_type menu-item-object-page menu-item-6743 menu-page-3784-parent-6737"><a href="auxiliary-battery.html">Auxiliary Battery</a></li>
 <li class="menu-item-page-3931 menu-item menu-item-type-post_type menu-item-object-page menu-item-6744 menu-page-3931-parent-6737"><a href="cas-module.html">Cas Module</a></li>
 <li class="menu-item-page-3929 menu-item menu-item-type-post_type menu-item-object-page menu-item-6745 menu-page-3929-parent-6737"><a href="headlight-module.html">Headlight Module</a></li>
@@ -1613,14 +1711,12 @@ form.is-search-form button.is-search-submit {
 <!-- module image -->
 <div class="module module-image tb_tnrs306 image-center tf_mw" data-lazy="1">
 <div class="image-wrap tf_rel tf_mw">
-<a href="engine-parts.html">
-<img alt="" class="wp-post-image wp-image-444" decoding="async" height="400" sizes="(max-width: 400px) 100vw, 400px" src="Auto Parts Supplier in Dubai _ All Car Brands _ High-Quality_files/Engine-atoz-autoparts.png" srcset="https://atozautospares.com/wp-content/uploads/2025/10/Engine-atoz-autoparts.png 400w, https://atozautospares.com/wp-content/uploads/2025/10/Engine-atoz-autoparts-300x300.png 300w, https://atozautospares.com/wp-content/uploads/2025/10/Engine-atoz-autoparts-150x150.png 150w" title="ENGINE PARTS" width="400"/> </a>
+
 </div>
 <!-- /image-wrap -->
 <div class="image-content">
 <h3 class="image-title">
-<a href="engine-parts.html">
-                        ENGINE PARTS                    </a>
+
 </h3>
 </div>
 <!-- /image-content -->
@@ -1700,14 +1796,12 @@ form.is-search-form button.is-search-submit {
 <!-- module image -->
 <div class="module module-image tb_miy9306 image-center tf_mw" data-lazy="1">
 <div class="image-wrap tf_rel tf_mw">
-<a href="engine-oil-filter.html">
-<img alt="" class="wp-post-image wp-image-25" decoding="async" height="400" sizes="(max-width: 400px) 100vw, 400px" src="Auto Parts Supplier in Dubai _ All Car Brands _ High-Quality_files/Oil-Filter-Atoz-Auto-Spares-opy.png" srcset="https://atozautospares.com/wp-content/uploads/2025/10/Oil-Filter-Atoz-Auto-Spares-opy.png 400w, https://atozautospares.com/wp-content/uploads/2025/10/Oil-Filter-Atoz-Auto-Spares-opy-300x300.png 300w, https://atozautospares.com/wp-content/uploads/2025/10/Oil-Filter-Atoz-Auto-Spares-opy-150x150.png 150w" title="Oil Filters" width="400"/> </a>
+
 </div>
 <!-- /image-wrap -->
 <div class="image-content">
 <h3 class="image-title">
-<a href="engine-oil-filter.html">
-                        Oil Filters                    </a>
+
 </h3>
 </div>
 <!-- /image-content -->
@@ -1717,14 +1811,12 @@ form.is-search-form button.is-search-submit {
 <!-- module image -->
 <div class="module module-image tb_g9h0306 image-center tf_mw" data-lazy="1">
 <div class="image-wrap tf_rel tf_mw">
-<a href="original-engine-oil.html">
-<img alt="" class="wp-post-image wp-image-105" decoding="async" height="400" sizes="(max-width: 400px) 100vw, 400px" src="Auto Parts Supplier in Dubai _ All Car Brands _ High-Quality_files/Engine-oil-Arozautoparts.png" srcset="https://atozautospares.com/wp-content/uploads/2025/10/Engine-oil-Arozautoparts.png 400w, https://atozautospares.com/wp-content/uploads/2025/10/Engine-oil-Arozautoparts-300x300.png 300w, https://atozautospares.com/wp-content/uploads/2025/10/Engine-oil-Arozautoparts-150x150.png 150w" title="ENGINE OIL" width="400"/> </a>
+
 </div>
 <!-- /image-wrap -->
 <div class="image-content">
 <h3 class="image-title">
-<a href="original-engine-oil.html">
-                        ENGINE OIL                    </a>
+
 </h3>
 </div>
 <!-- /image-content -->
@@ -1804,14 +1896,12 @@ form.is-search-form button.is-search-submit {
 <!-- module image -->
 <div class="module module-image tb_6j5n306 image-center tf_mw" data-lazy="1">
 <div class="image-wrap tf_rel tf_mw">
-<a href="spark-plug.html">
-<img alt="" class="wp-post-image wp-image-2240" decoding="async" height="400" sizes="(max-width: 400px) 100vw, 400px" src="Auto Parts Supplier in Dubai _ All Car Brands _ High-Quality_files/spark-plug-atozautospares.png" srcset="https://atozautospares.com/wp-content/uploads/2025/11/spark-plug-atozautospares.png 400w, https://atozautospares.com/wp-content/uploads/2025/11/spark-plug-atozautospares-300x300.png 300w, https://atozautospares.com/wp-content/uploads/2025/11/spark-plug-atozautospares-150x150.png 150w" title="SPARK PLUGS" width="400"/> </a>
+
 </div>
 <!-- /image-wrap -->
 <div class="image-content">
 <h3 class="image-title">
-<a href="spark-plug.html">
-                        SPARK PLUGS                    </a>
+
 </h3>
 </div>
 <!-- /image-content -->
@@ -1821,14 +1911,12 @@ form.is-search-form button.is-search-submit {
 <!-- module image -->
 <div class="module module-image tb_h3fl306 image-center tf_mw" data-lazy="1">
 <div class="image-wrap tf_rel tf_mw">
-<a href="alternator-assy.html">
-<img alt="" class="wp-post-image wp-image-3810" decoding="async" height="400" sizes="(max-width: 400px) 100vw, 400px" src="Auto Parts Supplier in Dubai _ All Car Brands _ High-Quality_files/Alternator-assy.image_.png" srcset="https://atozautospares.com/wp-content/uploads/2025/11/Alternator-assy.image_.png 400w, https://atozautospares.com/wp-content/uploads/2025/11/Alternator-assy.image_-300x300.png 300w, https://atozautospares.com/wp-content/uploads/2025/11/Alternator-assy.image_-150x150.png 150w" title="ALTERNATORS" width="400"/> </a>
+
 </div>
 <!-- /image-wrap -->
 <div class="image-content">
 <h3 class="image-title">
-<a href="alternator-assy.html">
-                        ALTERNATORS                    </a>
+
 </h3>
 </div>
 <!-- /image-content -->
@@ -2272,19 +2360,32 @@ form.is-search-form button.is-search-submit {
 <script type="speculationrules">
 {"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/themify-ultra/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
 </script>
-<script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const whatsappButtons = document.querySelectorAll('.whatsapp-button'); // Class to target your buttons
-            whatsappButtons.forEach(button => {
-                button.addEventListener('click', function(event) {
-                    event.preventDefault();
-                    const phoneNumber = '+923488217065'; // Your WhatsApp number
-                    const currentPage = window.location.href; // Get the current page URL
-                    const message = encodeURIComponent('Hello, I would like more information from this page: ' + currentPage);
-                    window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
-                });
-            });
-        });
+<script>
+
+        document.addEventListener('DOMContentLoaded', function() {
+
+            const whatsappButtons = document.querySelectorAll('.whatsapp-button'); // Class to target your buttons
+
+            whatsappButtons.forEach(button => {
+
+                button.addEventListener('click', function(event) {
+
+                    event.preventDefault();
+
+                    const phoneNumber = '+923488217065'; // Your WhatsApp number
+
+                    const currentPage = window.location.href; // Get the current page URL
+
+                    const message = encodeURIComponent('Hello, I would like more information from this page: ' + currentPage);
+
+                    window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
+
+                });
+
+            });
+
+        });
+
     </script>
 <div aria-modal="false" class="pum pum-overlay pum-theme-1685 pum-theme-enterprise-blue popmake-overlay pum-click-to-close click_open" data-popmake='{"id":6720,"slug":"book-form","theme_id":1685,"cookies":[],"triggers":[{"type":"click_open","settings":{"extra_selectors":"","cookie_name":null}}],"mobile_disabled":null,"tablet_disabled":null,"meta":{"display":{"stackable":false,"overlay_disabled":false,"scrollable_content":false,"disable_reposition":false,"size":"medium","responsive_min_width":"0%","responsive_min_width_unit":false,"responsive_max_width":"100%","responsive_max_width_unit":false,"custom_width":"640px","custom_width_unit":false,"custom_height":"380px","custom_height_unit":false,"custom_height_auto":false,"location":"center","position_from_trigger":false,"position_top":"100","position_left":"0","position_bottom":"0","position_right":"0","position_fixed":false,"animation_type":"fade","animation_speed":"350","animation_origin":"center top","overlay_zindex":false,"zindex":"1999999999"},"close":{"text":"","button_delay":"0","overlay_click":"1","esc_press":"1","f4_press":false},"click_open":[]}}' id="pum-6720" role="dialog">
 <div class="pum-container popmake theme-1685 pum-responsive pum-responsive-medium responsive size-medium" id="popmake-6720">
@@ -2422,90 +2523,174 @@ form.is-search-form button.is-search-submit {
 			×			</button>
 </div>
 </div>
-<script>
-(function() {
-  try {
-    const baseLanding = "https://atozautospares.com/search/";
-    const params = new URLSearchParams(window.location.search);
-    const query = params.get("s") || params.get("q") || "";
-    if (!query) return;
-
-    const currentPath = location.pathname.replace(/\/+$/, "");
-
-    // --- Stop redirect if already on /search page ---
-    if (currentPath === "/search") {
-      autoFillSearchForm();
-      console.log("[redirect] On /search → no redirect");
-      return;
-    }
-
-    // --- Prevent infinite redirect ---
-    if (sessionStorage.getItem("redirected_for") === query) {
-      console.log("[redirect] Already redirected for", query);
-      return;
-    }
-
-    // --- Check for results and redirect if none ---
-    function resultsExist() {
-      const selectors = [
-        ".post", ".search-item", ".is-search-result",
-        ".themify_builder_content .module-post",
-        ".result", ".search-result", ".archive .post",
-        ".product", ".entry"
-      ];
-      return selectors.some(sel =>
-        Array.from(document.querySelectorAll(sel)).some(
-          el => el.offsetParent !== null &&
-                getComputedStyle(el).display !== "none" &&
-                el.textContent.trim().length > 0
-        )
-      );
-    }
-
-    function redirectNow(reason) {
-      console.log("[redirect]", reason, "→", baseLanding + "?q=" + query);
-      sessionStorage.setItem("redirected_for", query);
-      window.location.replace(baseLanding + "?q=" + encodeURIComponent(query));
-    }
-
-    // --- Wait a moment for DOM then decide ---
-    const timer = setInterval(() => {
-      if (resultsExist()) {
-        console.log("[redirect] Results found — staying on page");
-        clearInterval(timer);
-      } else if (document.readyState === "complete") {
-        clearInterval(timer);
-        redirectNow("no visible results");
-      }
-    }, 300);
-
-    // --- Auto-fill when on /search page ---
-    function autoFillSearchForm() {
-      const q = new URLSearchParams(window.location.search).get("q") || "";
-      if (!q) return;
-      let tries = 0;
-      const t = setInterval(() => {
-        tries++;
-        // direct selector for your field + fallback for other WPForms text fields
-        const input = document.querySelector(
-          '#wpforms-360-field_1, .wpforms-field input[type="text"][placeholder*="Part"]'
-        );
-        if (input) {
-          input.value = q;
-          input.dispatchEvent(new Event("input", { bubbles: true }));
-          input.dispatchEvent(new Event("change", { bubbles: true }));
-          input.focus();
-          console.log("[autofill] Filled successfully with:", q);
-          clearInterval(t);
-        }
-        if (tries > 20) clearInterval(t);
-      }, 250);
-    }
-
-  } catch (err) {
-    console.error("[redirect+autofill] Error:", err);
-  }
-})();
+<script>
+
+(function() {
+
+  try {
+
+    const baseLanding = "https://atozautospares.com/search/";
+
+    const params = new URLSearchParams(window.location.search);
+
+    const query = params.get("s") || params.get("q") || "";
+
+    if (!query) return;
+
+
+
+    const currentPath = location.pathname.replace(/\/+$/, "");
+
+
+
+    // --- Stop redirect if already on /search page ---
+
+    if (currentPath === "/search") {
+
+      autoFillSearchForm();
+
+      console.log("[redirect] On /search → no redirect");
+
+      return;
+
+    }
+
+
+
+    // --- Prevent infinite redirect ---
+
+    if (sessionStorage.getItem("redirected_for") === query) {
+
+      console.log("[redirect] Already redirected for", query);
+
+      return;
+
+    }
+
+
+
+    // --- Check for results and redirect if none ---
+
+    function resultsExist() {
+
+      const selectors = [
+
+        ".post", ".search-item", ".is-search-result",
+
+        ".themify_builder_content .module-post",
+
+        ".result", ".search-result", ".archive .post",
+
+        ".product", ".entry"
+
+      ];
+
+      return selectors.some(sel =>
+
+        Array.from(document.querySelectorAll(sel)).some(
+
+          el => el.offsetParent !== null &&
+
+                getComputedStyle(el).display !== "none" &&
+
+                el.textContent.trim().length > 0
+
+        )
+
+      );
+
+    }
+
+
+
+    function redirectNow(reason) {
+
+      console.log("[redirect]", reason, "→", baseLanding + "?q=" + query);
+
+      sessionStorage.setItem("redirected_for", query);
+
+      window.location.replace(baseLanding + "?q=" + encodeURIComponent(query));
+
+    }
+
+
+
+    // --- Wait a moment for DOM then decide ---
+
+    const timer = setInterval(() => {
+
+      if (resultsExist()) {
+
+        console.log("[redirect] Results found — staying on page");
+
+        clearInterval(timer);
+
+      } else if (document.readyState === "complete") {
+
+        clearInterval(timer);
+
+        redirectNow("no visible results");
+
+      }
+
+    }, 300);
+
+
+
+    // --- Auto-fill when on /search page ---
+
+    function autoFillSearchForm() {
+
+      const q = new URLSearchParams(window.location.search).get("q") || "";
+
+      if (!q) return;
+
+      let tries = 0;
+
+      const t = setInterval(() => {
+
+        tries++;
+
+        // direct selector for your field + fallback for other WPForms text fields
+
+        const input = document.querySelector(
+
+          '#wpforms-360-field_1, .wpforms-field input[type="text"][placeholder*="Part"]'
+
+        );
+
+        if (input) {
+
+          input.value = q;
+
+          input.dispatchEvent(new Event("input", { bubbles: true }));
+
+          input.dispatchEvent(new Event("change", { bubbles: true }));
+
+          input.focus();
+
+          console.log("[autofill] Filled successfully with:", q);
+
+          clearInterval(t);
+
+        }
+
+        if (tries > 20) clearInterval(t);
+
+      }, 250);
+
+    }
+
+
+
+  } catch (err) {
+
+    console.error("[redirect+autofill] Error:", err);
+
+  }
+
+})();
+
 </script><!-- hook content: wp_footer --><div class="tb_layout_part_wrap tf_w">
 <!--themify_builder_content-->
 <div class="themify_builder_content themify_builder_content-3077 themify_builder not_editable_builder" data-postid="3077">
@@ -2663,7 +2848,7 @@ form.is-search-form button.is-search-submit {
 <!-- /module text --><!-- module text -->
 <div class="module module-text tb_0qum745" data-lazy="1">
 <div class="tb_text_wrap">
-<p><a href="engine-parts.html" style="color: #000000;">Engine Parts</a></p>
+<p></p>
 <p><a href="steering-parts.html" style="color: inherit;">Steering Parts</a></p>
 <p><a href="body-parts.html" style="color: inherit;">Body Parts</a></p>
 <p><a href="suspension-parts.html" style="color: inherit;">Suspension Parts</a></p> </div>
@@ -2815,40 +3000,73 @@ var IvoryAjaxVars = {"ajaxurl":"https://atozautospares.com/wp-admin/admin-ajax.p
 <script id="wpforms-analytics-js" src="Auto Parts Supplier in Dubai _ All Car Brands _ High-Quality_files/analytics.min.js"></script>
 <script id="wpforms-analytics-pro-js" src="Auto Parts Supplier in Dubai _ All Car Brands _ High-Quality_files/analytics-pro.min.js"></script>
 <script id="wpforms-address-field-js" src="Auto Parts Supplier in Dubai _ All Car Brands _ High-Quality_files/address.min.js"></script>
-<script>
-document.addEventListener('keydown', function (e) {
-  if (e.key !== 'Enter') return;
-  var el = e.target;
-  if (!el.matches || !el.matches('input[type="search"], input[name="s"], input[name="q"]')) return;
-  var term = el.value.trim();
-  if (!term) return;
-  e.preventDefault();
-  e.stopImmediatePropagation();
-  window.location.href = 'https://atozautospares.com/?s=' + encodeURIComponent(term) + '&post_type=page';
-}, true);
+<script>
+
+document.addEventListener('keydown', function (e) {
+
+  if (e.key !== 'Enter') return;
+
+  var el = e.target;
+
+  if (!el.matches || !el.matches('input[type="search"], input[name="s"], input[name="q"]')) return;
+
+  var term = el.value.trim();
+
+  if (!term) return;
+
+  e.preventDefault();
+
+  e.stopImmediatePropagation();
+
+  window.location.href = 'https://atozautospares.com/?s=' + encodeURIComponent(term) + '&post_type=page';
+
+}, true);
+
 </script>
-<script>
-    document.addEventListener('keydown', function(e) {
-        if (e.key !== 'Enter') return;
-
-        var input = e.target;
-
-        if (!input.matches ||
-            !input.matches(
-                'input[type="search"], input[name="s"], input[name="q"]'
-            )) return;
-
-        var term = input.value.trim();
-        if (!term) return;
-
-        e.preventDefault();
-        e.stopImmediatePropagation();
-
-        var base = "https:\/\/atozautospares.com\/related-autospares\/";
-
-        window.location.href =
-            base + '?qs=' + encodeURIComponent(term);
-    }, true);
+<script>
+
+    document.addEventListener('keydown', function(e) {
+
+        if (e.key !== 'Enter') return;
+
+
+
+        var input = e.target;
+
+
+
+        if (!input.matches ||
+
+            !input.matches(
+
+                'input[type="search"], input[name="s"], input[name="q"]'
+
+            )) return;
+
+
+
+        var term = input.value.trim();
+
+        if (!term) return;
+
+
+
+        e.preventDefault();
+
+        e.stopImmediatePropagation();
+
+
+
+        var base = "https:\/\/atozautospares.com\/related-autospares\/";
+
+
+
+        window.location.href =
+
+            base + '?qs=' + encodeURIComponent(term);
+
+    }, true);
+
     </script>
 <script type="text/javascript">
 /* <![CDATA[ */
