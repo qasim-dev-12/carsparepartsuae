@@ -1,0 +1,488 @@
+/* ==========================================================================
+   CarSpareParts UAE -- "How It Works" sections (Tyre Fitting / Battery
+   Installation). Self-contained: inline SVG + CSS only, no images/libraries.
+   Reuses the site's .reveal / .reveal-visible fade-up convention that is
+   already defined in /assets/animations.css (do not redefine it here).
+   ========================================================================== */
+
+.hiw-section {
+  padding: 56px 20px;
+  background: #f7f8fa;
+}
+.hiw-section + .hiw-section {
+  background: #ffffff;
+}
+
+.hiw-container {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+/* ---- heading (bold black + blue underline bar, matches site style) ---- */
+.hiw-heading {
+  margin: 0 0 14px;
+  font-weight: 800;
+  font-size: clamp(22px, 3.4vw, 32px);
+  line-height: 1.25;
+  color: #15181f;
+}
+.hiw-heading .hiw-bar {
+  display: block;
+  width: 68px;
+  height: 4px;
+  margin-top: 12px;
+  border-radius: 2px;
+  background: #1e6fe0;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .7s cubic-bezier(.22,.68,0,1.01);
+}
+.hiw-heading.reveal-visible .hiw-bar {
+  transform: scaleX(1);
+}
+
+.hiw-intro {
+  max-width: 760px;
+  margin: 0 0 32px;
+  color: #4b5563;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Step row                                                                */
+/* ---------------------------------------------------------------------- */
+.hiw-steps {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+}
+
+.hiw-step {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, .08);
+  padding: 20px 16px 22px;
+  text-align: center;
+  position: relative;
+  min-width: 0;
+}
+
+.hiw-step-num {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #1e6fe0;
+  color: #fff;
+  font-weight: 800;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(30, 111, 224, .4);
+}
+
+.hiw-scene {
+  width: 100%;
+  max-width: 220px;
+  margin: 14px auto 10px;
+}
+.hiw-scene svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hiw-step h3 {
+  margin: 4px 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #15181f;
+}
+.hiw-step p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #5b6472;
+}
+
+/* connector between cards (desktop only) */
+.hiw-connector {
+  flex: 0 0 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hiw-connector svg {
+  width: 44px;
+  height: 24px;
+  overflow: visible;
+}
+.hiw-connector path {
+  fill: none;
+  stroke: #1e6fe0;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 5 6;
+}
+.hiw-connector polygon {
+  fill: #1e6fe0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hiw-connector path {
+    stroke-dashoffset: 0;
+    animation: hiw-connector-draw 2.2s linear infinite;
+  }
+  @keyframes hiw-connector-draw {
+    to { stroke-dashoffset: -22; }
+  }
+}
+
+/* ---------------------------------------------------------------------- */
+/* Safety note (battery section)                                          */
+/* ---------------------------------------------------------------------- */
+.hiw-safety {
+  margin: 28px auto 0;
+  max-width: 760px;
+  background: #fff8ec;
+  border: 1px solid #ffdca3;
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #6b4b12;
+  text-align: left;
+}
+.hiw-safety strong {
+  color: #ff9600;
+}
+
+/* ---------------------------------------------------------------------- */
+/* SEO paragraph                                                          */
+/* ---------------------------------------------------------------------- */
+.hiw-seo-text {
+  max-width: 820px;
+  margin: 28px auto 0;
+  color: #4b5563;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+/* ---------------------------------------------------------------------- */
+/* CTA strip                                                              */
+/* ---------------------------------------------------------------------- */
+.hiw-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+  margin-top: 32px;
+}
+.hiw-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 28px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.hiw-btn-call {
+  background: #1e6fe0;
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(30, 111, 224, .35);
+}
+.hiw-btn-whatsapp {
+  background: #ff9600;
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(255, 150, 0, .35);
+}
+.hiw-btn-outline {
+  background: transparent;
+  color: #1e6fe0;
+  border-color: #1e6fe0;
+}
+.hiw-btn:hover {
+  transform: translateY(-3px);
+}
+
+/* ---------------------------------------------------------------------- */
+/* Responsive: cards stack / snap-scroll under 900px                      */
+/* ---------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .hiw-steps {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 14px;
+    padding-bottom: 6px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .hiw-step {
+    flex: 0 0 78%;
+    scroll-snap-align: center;
+  }
+  .hiw-connector {
+    display: none;
+  }
+}
+@media (max-width: 480px) {
+  .hiw-step {
+    flex: 0 0 86%;
+  }
+  .hiw-section {
+    padding: 40px 14px;
+  }
+}
+
+/* ---------------------------------------------------------------------- */
+/* Pause animations while off-screen (class toggled by how-it-works.js)   */
+/* ---------------------------------------------------------------------- */
+.hiw-scene.hiw-paused svg * {
+  animation-play-state: paused !important;
+}
+.hiw-connector.hiw-paused path {
+  animation-play-state: paused !important;
+}
+
+/* ==========================================================================
+   Illustration keyframes -- transform / opacity only, grouped per scene.
+   Everything here lives inside the no-preference query; the plain (non
+   -animated) attribute values on the SVG elements already represent a
+   settled / final frame, which is what reduced-motion users will see.
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+
+  /* ---- Tyre step 1: inspect & lift --------------------------------- */
+  .hiw-t1-car   { animation: hiw-t1-car 5s ease-in-out infinite; }
+  .hiw-t1-jack  { animation: hiw-t1-jack 5s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom center; }
+  .hiw-t1-glass { animation: hiw-t1-glass 5s ease-in-out infinite; }
+  @keyframes hiw-t1-car {
+    0%, 8%   { transform: translateY(0); }
+    34%, 68% { transform: translateY(-20px); }
+    92%, 100%{ transform: translateY(0); }
+  }
+  @keyframes hiw-t1-jack {
+    0%, 8%   { transform: scaleY(1); }
+    34%, 68% { transform: scaleY(1.7); }
+    92%, 100%{ transform: scaleY(1); }
+  }
+  @keyframes hiw-t1-glass {
+    0%, 10%  { opacity: 0; }
+    16%, 26% { opacity: 1; }
+    33%, 100%{ opacity: 0; }
+  }
+
+  /* ---- Tyre step 2: remove the wheel -------------------------------- */
+  .hiw-t2-wrench { animation: hiw-t2-wrench 5.5s ease-in-out infinite; transform-box: fill-box; transform-origin: 120px 70px; }
+  .hiw-t2-wheel  { animation: hiw-t2-wheel 5.5s ease-in-out infinite; }
+  .hiw-t2-nut1   { animation: hiw-t2-nut1 5.5s ease-in-out infinite; }
+  .hiw-t2-nut2   { animation: hiw-t2-nut2 5.5s ease-in-out infinite; }
+  .hiw-t2-nut3   { animation: hiw-t2-nut3 5.5s ease-in-out infinite; }
+  .hiw-t2-nut4   { animation: hiw-t2-nut4 5.5s ease-in-out infinite; }
+  .hiw-t2-nut5   { animation: hiw-t2-nut5 5.5s ease-in-out infinite; }
+  @keyframes hiw-t2-wrench {
+    0%, 14%  { transform: rotate(0deg); opacity: 1; }
+    19%      { transform: rotate(-32deg); }
+    24%      { transform: rotate(0deg); }
+    29%      { transform: rotate(-32deg); }
+    34%, 38% { transform: rotate(0deg); opacity: 1; }
+    42%, 88% { opacity: 0; }
+    94%, 100%{ opacity: 1; transform: rotate(0deg); }
+  }
+  @keyframes hiw-t2-wheel {
+    0%, 44%  { transform: translateX(0); }
+    64%, 82% { transform: translateX(-72px); }
+    100%     { transform: translateX(0); }
+  }
+  @keyframes hiw-t2-nut1 { 0%, 38% { opacity: 1; } 42%, 86% { opacity: 0; } 92%, 100% { opacity: 1; } }
+  @keyframes hiw-t2-nut2 { 0%, 40% { opacity: 1; } 44%, 86% { opacity: 0; } 92%, 100% { opacity: 1; } }
+  @keyframes hiw-t2-nut3 { 0%, 42% { opacity: 1; } 46%, 86% { opacity: 0; } 92%, 100% { opacity: 1; } }
+  @keyframes hiw-t2-nut4 { 0%, 44% { opacity: 1; } 48%, 86% { opacity: 0; } 92%, 100% { opacity: 1; } }
+  @keyframes hiw-t2-nut5 { 0%, 46% { opacity: 1; } 50%, 86% { opacity: 0; } 92%, 100% { opacity: 1; } }
+
+  /* ---- Tyre step 3: fit & balance ------------------------------------ */
+  .hiw-t3-wheel  { animation: hiw-t3-spin 1.4s linear infinite; transform-box: fill-box; transform-origin: center; }
+  .hiw-t3-weight1{ animation: hiw-t3-weight1 5s ease-in-out infinite; }
+  .hiw-t3-weight2{ animation: hiw-t3-weight2 5s ease-in-out infinite; }
+  .hiw-t3-tick   { animation: hiw-t3-tick 5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes hiw-t3-spin { to { transform: rotate(360deg); } }
+  @keyframes hiw-t3-weight1 {
+    0%, 28%  { opacity: 0; transform: scale(0); }
+    34%, 84% { opacity: 1; transform: scale(1); }
+    90%, 100%{ opacity: 0; transform: scale(0); }
+  }
+  @keyframes hiw-t3-weight2 {
+    0%, 38%  { opacity: 0; transform: scale(0); }
+    44%, 84% { opacity: 1; transform: scale(1); }
+    90%, 100%{ opacity: 0; transform: scale(0); }
+  }
+  @keyframes hiw-t3-tick {
+    0%, 58%  { opacity: 0; transform: scale(0); }
+    66%, 84% { opacity: 1; transform: scale(1); }
+    92%, 100%{ opacity: 0; transform: scale(0); }
+  }
+
+  /* ---- Tyre step 4: mount & tighten ----------------------------------- */
+  .hiw-t4-wheel  { animation: hiw-t4-wheel 5.5s ease-in-out infinite; }
+  .hiw-t4-wrench { animation: hiw-t4-wrench 5.5s ease-in-out infinite; }
+  .hiw-t4-nut1   { animation: hiw-t4-nut1 5.5s ease-in-out infinite; }
+  .hiw-t4-nut3   { animation: hiw-t4-nut3 5.5s ease-in-out infinite; }
+  .hiw-t4-nut5   { animation: hiw-t4-nut5 5.5s ease-in-out infinite; }
+  .hiw-t4-nut2   { animation: hiw-t4-nut2 5.5s ease-in-out infinite; }
+  .hiw-t4-nut4   { animation: hiw-t4-nut4 5.5s ease-in-out infinite; }
+  .hiw-t4-needle { animation: hiw-t4-needle 5.5s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom center; }
+  @keyframes hiw-t4-wheel {
+    0%, 12%  { transform: translateX(-72px); }
+    22%, 100%{ transform: translateX(0); }
+  }
+  @keyframes hiw-t4-wrench {
+    0%, 20%  { opacity: 0; transform: translate(120px, 70px); }
+    24%, 30% { opacity: 1; transform: translate(120px, 70px); }
+    36%, 40% { opacity: 1; transform: translate(132px, 106px); }
+    46%, 50% { opacity: 1; transform: translate(101px, 84px); }
+    56%, 60% { opacity: 1; transform: translate(139px, 84px); }
+    66%, 70% { opacity: 1; transform: translate(108px, 106px); }
+    74%, 100%{ opacity: 0; }
+  }
+  @keyframes hiw-t4-nut1 { 0%, 22% { fill: #cbd5e1; } 26%, 32% { fill: #ff9600; } 36%, 100% { fill: #cbd5e1; } }
+  @keyframes hiw-t4-nut3 { 0%, 34% { fill: #cbd5e1; } 38%, 44% { fill: #ff9600; } 48%, 100% { fill: #cbd5e1; } }
+  @keyframes hiw-t4-nut5 { 0%, 44% { fill: #cbd5e1; } 48%, 54% { fill: #ff9600; } 58%, 100% { fill: #cbd5e1; } }
+  @keyframes hiw-t4-nut2 { 0%, 54% { fill: #cbd5e1; } 58%, 64% { fill: #ff9600; } 68%, 100% { fill: #cbd5e1; } }
+  @keyframes hiw-t4-nut4 { 0%, 64% { fill: #cbd5e1; } 68%, 74% { fill: #ff9600; } 78%, 100% { fill: #cbd5e1; } }
+  @keyframes hiw-t4-needle {
+    0%, 76% { transform: rotate(-55deg); }
+    88%, 96%{ transform: rotate(55deg); }
+    100%    { transform: rotate(-55deg); }
+  }
+
+  /* ---- Battery step 1: prepare (engine off) ---------------------------- */
+  .hiw-b1-hood  { animation: hiw-b1-hood 5s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom left; }
+  .hiw-b1-key   { animation: hiw-b1-key 5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .hiw-b1-light { animation: hiw-b1-light 5s ease-in-out infinite; }
+  @keyframes hiw-b1-hood {
+    0%, 28%  { transform: rotate(0deg); }
+    46%, 66% { transform: rotate(-22deg); }
+    86%, 100%{ transform: rotate(0deg); }
+  }
+  @keyframes hiw-b1-key {
+    0%, 10%  { transform: rotate(0deg); }
+    16%      { transform: rotate(-55deg); }
+    22%, 100%{ transform: rotate(0deg); }
+  }
+  @keyframes hiw-b1-light {
+    0%, 24%  { opacity: .25; }
+    28%      { opacity: 1; }
+    32%      { opacity: .25; }
+    36%      { opacity: 1; }
+    40%      { opacity: .25; }
+    44%      { opacity: 1; }
+    48%, 100%{ opacity: .25; }
+  }
+
+  /* ---- Battery step 2: disconnect old battery -------------------------- */
+  .hiw-b2-label1 { animation: hiw-b2-label1 5.5s ease-in-out infinite; }
+  .hiw-b2-neg    { animation: hiw-b2-neg 5.5s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom center; }
+  .hiw-b2-wrench1{ animation: hiw-b2-wrench1 5.5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .hiw-b2-label2 { animation: hiw-b2-label2 5.5s ease-in-out infinite; }
+  .hiw-b2-pos    { animation: hiw-b2-pos 5.5s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom center; }
+  .hiw-b2-wrench2{ animation: hiw-b2-wrench2 5.5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes hiw-b2-wrench1 {
+    0%, 10% { opacity: 0; }
+    14%, 30%{ opacity: 1; transform: rotate(-20deg); }
+    32%     { transform: rotate(0deg); }
+    36%, 40%{ opacity: 0; }
+  }
+  @keyframes hiw-b2-label1 { 0%, 12% { opacity: 0; } 16%, 46% { opacity: 1; } 92%, 100% { opacity: 0; } }
+  @keyframes hiw-b2-neg {
+    0%, 30%  { transform: rotate(0deg); }
+    46%, 86% { transform: rotate(32deg) translateY(-4px); }
+    96%, 100%{ transform: rotate(0deg); }
+  }
+  @keyframes hiw-b2-wrench2 {
+    0%, 46% { opacity: 0; }
+    50%, 64%{ opacity: 1; transform: rotate(-20deg); }
+    66%     { transform: rotate(0deg); }
+    70%, 74%{ opacity: 0; }
+  }
+  @keyframes hiw-b2-label2 { 0%, 48% { opacity: 0; } 52%, 86% { opacity: 1; } 92%, 100% { opacity: 0; } }
+  @keyframes hiw-b2-pos {
+    0%, 64%  { transform: rotate(0deg); }
+    80%, 88% { transform: rotate(-32deg) translateY(-4px); }
+    96%, 100%{ transform: rotate(0deg); }
+  }
+
+  /* ---- Battery step 3: remove & clean --------------------------------- */
+  .hiw-b3-battery { animation: hiw-b3-battery 5s ease-in-out infinite; }
+  .hiw-b3-brush   { animation: hiw-b3-brush 5s ease-in-out infinite; }
+  .hiw-b3-spin    { animation: hiw-b3-spin .5s linear infinite; transform-box: fill-box; transform-origin: center; }
+  .hiw-b3-spark1  { animation: hiw-b3-spark1 5s ease-in-out infinite; }
+  .hiw-b3-spark2  { animation: hiw-b3-spark2 5s ease-in-out infinite; }
+  @keyframes hiw-b3-battery {
+    0%, 10%  { transform: translateY(0); opacity: 1; }
+    26%, 80% { transform: translateY(-26px); opacity: 1; }
+    94%, 100%{ transform: translateY(0); opacity: 1; }
+  }
+  @keyframes hiw-b3-brush {
+    0%, 24%  { opacity: 0; transform: translateX(0); }
+    30%      { opacity: 1; transform: translateX(-14px); }
+    50%      { transform: translateX(14px); }
+    70%      { transform: translateX(-10px); }
+    82%, 86% { opacity: 1; }
+    90%, 100%{ opacity: 0; }
+  }
+  @keyframes hiw-b3-spark1 { 0%, 32% { opacity: 0; } 38%, 52% { opacity: 1; } 60%, 100% { opacity: 0; } }
+  @keyframes hiw-b3-spark2 { 0%, 46% { opacity: 0; } 52%, 66% { opacity: 1; } 74%, 100% { opacity: 0; } }
+
+  /* ---- Battery step 4: install new battery ----------------------------- */
+  .hiw-b4-battery { animation: hiw-b4-battery 5.5s ease-in-out infinite; }
+  .hiw-b4-clamp   { animation: hiw-b4-clamp 5.5s ease-in-out infinite; transform-box: fill-box; transform-origin: right center; }
+  @keyframes hiw-b4-battery {
+    0%, 8%   { transform: translateY(-34px); }
+    26%, 78% { transform: translateY(0); }
+    94%, 100%{ transform: translateY(-34px); }
+  }
+  @keyframes hiw-b4-clamp {
+    0%, 34%  { transform: rotate(26deg); }
+    50%, 78% { transform: rotate(0deg); }
+    94%, 100%{ transform: rotate(26deg); }
+  }
+
+  /* ---- Battery step 5: connect & test ----------------------------------- */
+  .hiw-b5-pos     { animation: hiw-b5-pos 5.5s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom center; }
+  .hiw-b5-neg     { animation: hiw-b5-neg 5.5s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom center; }
+  .hiw-b5-meter   { animation: hiw-b5-meter 5.5s ease-in-out infinite; }
+  .hiw-b5-check   { animation: hiw-b5-check 5.5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .hiw-b5-light1  { animation: hiw-b5-glow 5.5s ease-in-out infinite; }
+  .hiw-b5-light2  { animation: hiw-b5-glow 5.5s ease-in-out infinite; }
+  @keyframes hiw-b5-pos {
+    0%, 8%   { transform: rotate(-32deg) translateY(-4px); }
+    26%, 100%{ transform: rotate(0deg); }
+  }
+  @keyframes hiw-b5-neg {
+    0%, 26%  { transform: rotate(32deg) translateY(-4px); }
+    44%, 100%{ transform: rotate(0deg); }
+  }
+  @keyframes hiw-b5-meter { 0%, 44% { opacity: 0; } 50%, 86% { opacity: 1; } 94%, 100% { opacity: 0; } }
+  @keyframes hiw-b5-check {
+    0%, 60%  { opacity: 0; transform: scale(0); }
+    68%, 86% { opacity: 1; transform: scale(1); }
+    94%, 100%{ opacity: 0; transform: scale(0); }
+  }
+  @keyframes hiw-b5-glow {
+    0%, 70%  { opacity: .35; }
+    80%, 90% { opacity: 1; }
+    98%, 100%{ opacity: .35; }
+  }
+}
