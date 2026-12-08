@@ -134,24 +134,10 @@
   /* ---------------------------------------------------------------- */
   function initStarRatings() {
     qsa(".tb_rating_wrap").forEach(function (wrap) {
-      var stars = qsa("svg", wrap);
-      stars.forEach(function (star, i) {
+      qsa("svg", wrap).forEach(function (star, i) {
         star.classList.add("cs-star");
         star.style.setProperty("--star-delay", (i * 0.1) + "s");
       });
-      if (io) {
-        var starIo = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              stars.forEach(function (s) { s.classList.add("cs-visible"); });
-              starIo.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.3 });
-        starIo.observe(wrap);
-      } else {
-        stars.forEach(function (s) { s.classList.add("cs-visible"); });
-      }
     });
   }
 
@@ -235,7 +221,7 @@
   /* 14. Floating call / WhatsApp widget fade-in + pulse ring           */
   /* ---------------------------------------------------------------- */
   function initFloatingContact() {
-    var widget = document.querySelector('[id^="chaty-widget"]');
+    var widget = document.querySelector(".cs-contact-stack");
     if (widget) widget.classList.add("cs-floating-contact");
   }
 
@@ -280,28 +266,7 @@
     });
   }
 
-  /* ---------------------------------------------------------------- */
-  /* 16. Back-to-top button (new, lightweight UI addition)              */
-  /* ---------------------------------------------------------------- */
-  function initBackToTop() {
-    var btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "cs-back-to-top";
-    btn.setAttribute("aria-label", "Back to top");
-    btn.innerHTML =
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>';
-    btn.addEventListener("click", function () {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-    document.body.appendChild(btn);
-
-    var onScroll = function () {
-      if (window.scrollY > 400) btn.classList.add("cs-visible");
-      else btn.classList.remove("cs-visible");
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-  }
+  /* back-to-top is now built by theme.js as part of the contact stack */
 
   /* ---------------------------------------------------------------- */
 
@@ -321,7 +286,6 @@
     try { initLimitedTimePulse(); } catch (e) {}
     try { initFloatingContact(); } catch (e) {}
     try { initAccordions(); } catch (e) {}
-    try { initBackToTop(); } catch (e) {}
     scheduleSafetyNet();
   }
 

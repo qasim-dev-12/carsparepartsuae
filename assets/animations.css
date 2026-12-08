@@ -183,9 +183,6 @@
   }
 
   /* ---- floating call / whatsapp buttons -------------------------------- */
-  #chaty-widget-_1, .chaty-channels-list, .chaty-custom-icon {
-    transition: transform .25s ease;
-  }
   html.js-anim .cs-floating-contact {
     opacity: 0;
     transform: scale(.8);
@@ -194,17 +191,59 @@
   @keyframes cs-floating-in {
     to { opacity: 1; transform: scale(1); }
   }
-  .cs-floating-contact::after {
+  .cs-floating-contact:hover {
+    transform: scale(1.08);
+  }
+
+  /* hanging WhatsApp + Call button stack, bottom-left, mobile + desktop */
+  .cs-contact-stack {
+    position: fixed;
+    left: 18px;
+    bottom: 18px;
+    z-index: 9998;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .cs-contact-btn {
+    position: relative;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(15,23,42,.28);
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .cs-contact-btn svg {
+    width: 28px;
+    height: 28px;
+  }
+  .cs-contact-btn:hover {
+    transform: translateY(-3px) scale(1.06);
+  }
+  .cs-contact-whatsapp {
+    background: #25d366;
+  }
+  .cs-contact-whatsapp::after {
     content: "";
     position: absolute;
     inset: 0;
     border-radius: 50%;
-    box-shadow: 0 0 0 0 rgba(30,111,224,.5);
-    animation: cs-pulse-glow 2.8s ease-in-out infinite;
+    box-shadow: 0 0 0 0 rgba(37,211,102,.55);
+    animation: cs-pulse-glow-wa 2.6s ease-in-out infinite;
     pointer-events: none;
   }
-  .cs-floating-contact:hover {
-    transform: scale(1.08);
+  @keyframes cs-pulse-glow-wa {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(37,211,102,.55); }
+    50%      { box-shadow: 0 0 0 10px rgba(37,211,102,0); }
+  }
+  /* .cs-contact-call background colour now lives in theme.css */
+  @media (max-width: 480px) {
+    .cs-contact-stack { left: 12px; bottom: 12px; gap: 10px; }
+    .cs-contact-btn { width: 50px; height: 50px; }
+    .cs-contact-btn svg { width: 24px; height: 24px; }
   }
 
   /* ---- FAQ accordion smooth open/close --------------------------------- */
@@ -223,51 +262,19 @@
     transform: rotate(180deg);
   }
 
-  /* ---- back to top button ------------------------------------------- */
-  .cs-back-to-top {
-    position: fixed;
-    right: 24px;
-    bottom: 24px;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: #1e6fe0;
-    color: #fff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 8px 20px rgba(30,111,224,.4);
-    opacity: 0;
-    transform: translateY(16px);
-    pointer-events: none;
-    transition: opacity .3s ease, transform .3s ease;
-    z-index: 9999;
-    cursor: pointer;
-    border: none;
-  }
-  .cs-back-to-top.cs-visible {
-    opacity: 1;
-    transform: translateY(0);
-    pointer-events: auto;
-  }
-  .cs-back-to-top:hover {
-    transform: translateY(-3px);
-  }
-  .cs-back-to-top svg {
-    width: 18px;
-    height: 18px;
-  }
+  /* back-to-top styling now lives in theme.css (part of the contact stack) */
 
-  /* star rating fill-in stagger (generic hook, inert unless markup found) */
+  /* star rating fill-in stagger: self-contained CSS entrance, no JS/IO
+     dependency (that path was unreliable -- stars could get stuck at
+     opacity:0 if the observer never fired for a given card) */
   .cs-star {
     opacity: 0;
     transform: scale(.5);
-    transition: opacity .3s ease, transform .3s ease;
-    transition-delay: var(--star-delay, 0s);
+    animation: cs-star-in .3s ease forwards;
+    animation-delay: var(--star-delay, 0s);
   }
-  .cs-star.cs-visible {
-    opacity: 1;
-    transform: scale(1);
+  @keyframes cs-star-in {
+    to { opacity: 1; transform: scale(1); }
   }
 
   /* oil-banner style parallax background */
