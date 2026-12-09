@@ -620,9 +620,9 @@ body{ padding-bottom: 84px; }
   overflow:hidden;
   aspect-ratio: 3/4;
   background-color: var(--surface-2);
-  background-image:url(https://atozautospares.com/wp-content/uploads/2025/10/Battery-Slider-IMG.jpg);
+  background-image:url("/Auto Parts Supplier in Dubai _ All Car Brands _ High-Quality_files/Battery.banner.png") !important;
   background-size: cover !important;
-  background-position: top center !important;
+  background-position: center center !important;
   background-repeat:no-repeat !important;
   min-height: 320px;
   height:auto !important;
@@ -631,7 +631,7 @@ body{ padding-bottom: 84px; }
 .csx-battery-banner::after{
   content:"";
   position:absolute; inset:0;
-  background: linear-gradient(to top, rgba(0,0,0,.5), rgba(0,0,0,0) 30%);
+  background: linear-gradient(to top, rgba(0,0,0,.18), rgba(0,0,0,0) 40%);
 }
 @media (max-width:1023px){
   .csx-battery-banner{ aspect-ratio: 16/9; }
@@ -655,7 +655,6 @@ body{ padding-bottom: 84px; }
      force these visible -- see theme redesign notes */
   opacity: 1 !important;
   width: auto !important;
-  flex-shrink: initial !important;
 }
 .csx-battery-grid .testimonial-item{
   display:flex; flex-direction:column;

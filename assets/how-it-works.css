@@ -246,6 +246,43 @@
   }
 }
 
+.hiw-dots {
+  display: none;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+@media (max-width: 900px) {
+  .hiw-dots { display: flex; }
+}
+.hiw-dots button {
+  width: 10px;
+  height: 10px;
+  min-width: 10px;
+  min-height: 10px;
+  border-radius: 50%;
+  border: none;
+  background: #d7dce3;
+  padding: 0;
+  cursor: pointer;
+}
+.hiw-dots button[aria-current="true"] {
+  background: #1e6fe0;
+  width: 22px;
+  border-radius: 6px;
+}
+
+/* swipe hint: a brief nudge on the first card so mobile users notice it scrolls */
+@media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .hiw-steps:not(.hiw-swiped) .hiw-step:first-child {
+    animation: hiw-swipe-hint 1.8s ease-in-out .6s 2;
+  }
+}
+@keyframes hiw-swipe-hint {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-18px); }
+}
+
 /* ---------------------------------------------------------------------- */
 /* Pause animations while off-screen (class toggled by how-it-works.js)   */
 /* ---------------------------------------------------------------------- */

@@ -197,16 +197,15 @@
   /* ---------------------------------------------------------------- */
   /* Batteries: mobile scroll-snap carousel dots (desktop stays grid)  */
   /* ---------------------------------------------------------------- */
-  function initBatteryCarousel() {
-    var track = qs(".csx-battery-grid");
+  function initScrollDots(track, slideSel, dotsClass, label) {
     if (!track) return;
-    var slides = qsa(".post", track);
+    var slides = qsa(slideSel, track);
     if (slides.length < 2) return;
 
     var dots = document.createElement("div");
-    dots.className = "csx-battery-dots";
+    dots.className = dotsClass;
     dots.setAttribute("role", "tablist");
-    dots.setAttribute("aria-label", "Battery brand slides");
+    dots.setAttribute("aria-label", label);
     slides.forEach(function (slide, i) {
       var dot = document.createElement("button");
       dot.type = "button";
@@ -234,6 +233,81 @@
         }, { root: track, threshold: [0.6] })
       : null;
     if (io) slides.forEach(function (s) { io.observe(s); });
+  }
+
+  function initBatteryCarousel() {
+    initScrollDots(qs(".csx-battery-grid"), ".post", "csx-battery-dots", "Battery brand slides");
+  }
+
+  function initHiwCarousel() {
+    var mobileMQ = window.matchMedia("(max-width: 900px)");
+
+    qsa(".hiw-steps").forEach(function (steps) {
+      initScrollDots(steps, ".hiw-step", "hiw-dots", "How it works steps");
+      var slides = qsa(".hiw-step", steps);
+      if (slides.length < 2) return;
+
+      var userInteracted = false;
+      var programmatic = false;
+      var visible = false;
+      var timer = null;
+
+      function markInteracted() {
+        if (userInteracted || programmatic) return;
+        userInteracted = true;
+        steps.classList.add("hiw-swiped");
+        stopAuto();
+      }
+      steps.addEventListener("scroll", markInteracted, { passive: true });
+      steps.addEventListener("touchstart", markInteracted, { passive: true });
+      steps.addEventListener("wheel", markInteracted, { passive: true });
+
+      function currentIndex() {
+        var trackRect = steps.getBoundingClientRect();
+        var center = trackRect.left + trackRect.width / 2;
+        var best = Infinity, idx = 0;
+        slides.forEach(function (s, i) {
+          var r = s.getBoundingClientRect();
+          var d = Math.abs((r.left + r.width / 2) - center);
+          if (d < best) { best = d; idx = i; }
+        });
+        return idx;
+      }
+
+      function advance() {
+        if (!mobileMQ.matches || motionPaused() || userInteracted || !visible) return;
+        var next = slides[(currentIndex() + 1) % slides.length];
+        programmatic = true;
+        next.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        setTimeout(function () { programmatic = false; }, 650);
+      }
+
+      function startAuto() {
+        stopAuto();
+        if (!mobileMQ.matches || motionPaused() || userInteracted) return;
+        timer = setInterval(advance, 3500);
+      }
+      function stopAuto() {
+        if (timer) { clearInterval(timer); timer = null; }
+      }
+
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            visible = entry.isIntersecting;
+            if (visible) startAuto(); else stopAuto();
+          });
+        }, { threshold: 0.4 }).observe(steps);
+      } else {
+        visible = true;
+        startAuto();
+      }
+
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) stopAuto();
+        else if (visible) startAuto();
+      });
+    });
   }
 
   /* ---------------------------------------------------------------- */
@@ -426,6 +500,7 @@
     try { initMotionToggle(); } catch (e) {}
     try { initChargeBars(); } catch (e) {}
     try { initBatteryCarousel(); } catch (e) {}
+    try { initHiwCarousel(); } catch (e) {}
     try { initLightbox(); } catch (e) {}
   }
 
