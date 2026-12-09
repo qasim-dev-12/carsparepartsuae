@@ -239,8 +239,8 @@
     blockAndRun(ev, form);
   }, true);
 
-  var CONTACT_PHONE = "+97148143800";
-  var CONTACT_WHATSAPP = "971545134532";
+  var CONTACT_PHONE = "+971565504056";
+  var CONTACT_WHATSAPP = "971565504056";
 
   function ensureContactBar() {
     if (document.getElementById("cs-contact-bar")) return;
@@ -249,18 +249,25 @@
     style.id = "cs-contact-bar-style";
     style.textContent =
       "#cs-contact-bar{position:fixed;left:0;right:0;bottom:0;z-index:9998;" +
-      "display:flex;box-shadow:0 -4px 16px rgba(0,0,0,.12);font-family:inherit;}" +
+      "display:flex;box-shadow:0 -4px 16px rgba(0,0,0,.12);font-family:inherit;" +
+      "transform:translateY(100%);animation:cs-bar-in .5s .2s cubic-bezier(.22,.68,0,1.01) forwards;}" +
+      "@keyframes cs-bar-in{to{transform:translateY(0);}}" +
       "#cs-contact-bar a{flex:1 1 50%;display:flex;align-items:center;justify-content:center;" +
       "gap:8px;padding:14px 10px;color:#fff;font-weight:600;font-size:15px;" +
-      "text-decoration:none;}" +
+      "text-decoration:none;transition:filter .2s ease;}" +
+      "#cs-contact-bar a:active{filter:brightness(.9);}" +
       "#cs-contact-bar a svg{width:20px;height:20px;flex:0 0 auto;}" +
       "#cs-contact-bar .cs-whatsapp{background:#25D366;}" +
       "#cs-contact-bar .cs-call{background:#1e6fe0;}" +
       "#cs-contact-bar .cs-whatsapp:hover{background:#1fb855;}" +
       "#cs-contact-bar .cs-call:hover{background:#1a5fc4;}" +
+      "#cs-contact-bar .cs-whatsapp svg{animation:cs-wa-pulse 2.4s ease-in-out .8s infinite;}" +
+      "@keyframes cs-wa-pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.18);}}" +
       "body.cs-has-contact-bar{padding-bottom:56px;}" +
       "@media (min-width:900px){#cs-contact-bar{display:none;}" +
-      "body.cs-has-contact-bar{padding-bottom:0;}}";
+      "body.cs-has-contact-bar{padding-bottom:0;}}" +
+      "@media (prefers-reduced-motion:reduce){#cs-contact-bar{animation:none;transform:none;}" +
+      "#cs-contact-bar .cs-whatsapp svg{animation:none;}}";
     document.head.appendChild(style);
 
     var bar = document.createElement("div");

@@ -110,6 +110,15 @@
       if (lastFocused) lastFocused.focus();
     }
     toggle.addEventListener("click", openDrawer);
+    /* the theme's own hamburger icons (shown/hidden per breakpoint by its
+       CSS) never worked in this static export -- hijack them to open our
+       working drawer instead, whichever one is actually visible */
+    document.addEventListener("click", function (ev) {
+      var burger = ev.target.closest(".menu-module-burger, .menu-module-burger-inner");
+      if (!burger) return;
+      ev.preventDefault();
+      openDrawer();
+    });
     closeBtn.addEventListener("click", closeDrawer);
     overlay.addEventListener("click", closeDrawer);
     drawer.addEventListener("keydown", function (ev) {
