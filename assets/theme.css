@@ -876,3 +876,41 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
+
+/* ==========================================================================
+   "Find the Right Part for Your Car" CTA -- replaces the old broken/empty
+   "Search Your Part" black placeholder column. Breaks out of whatever grid
+   cell it was in to render as a clean, centered, full-width band.
+   ========================================================================== */
+.cs-search-part-cta{
+  grid-column: 1 / -1;
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  box-sizing: border-box;
+  background: linear-gradient(145deg, #0e2043, #16305c);
+  padding: 56px 20px;
+  text-align: center;
+}
+.cs-search-part-cta-inner{
+  max-width: 640px;
+  margin: 0 auto;
+}
+.cs-search-part-cta h3{
+  margin: 0 0 10px;
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 800;
+  color: #fff;
+}
+.cs-search-part-cta p{
+  margin: 0 0 26px;
+  color: #b7c4dd;
+  font-size: 15px;
+}
+.cs-search-part-cta .is-search-form{
+  max-width: 520px;
+  margin: 0 auto;
+}
