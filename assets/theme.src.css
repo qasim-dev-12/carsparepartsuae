@@ -57,7 +57,28 @@ html{ scroll-padding-top: calc(var(--header-h-mobile) + 12px); scroll-behavior:s
 
 /* ---- section rhythm ------------------------------------------------------ */
 #content .module_row.themify_builder_row{
-  padding-block: clamp(24px, 4vw, 48px);
+  padding-block: clamp(32px, 6vw, 72px);
+}
+
+/* ---- one heading scale everywhere ----------------------------------------- */
+#content h2.fancy-heading, #content .module-fancy-heading h2{
+  font-size: clamp(26px, 3.2vw, 40px);
+  font-weight: 800;
+  line-height: 1.15;
+  margin: 0 0 14px;
+  color: #15181f;
+}
+#content .module-fancy-heading{ margin-bottom: 28px; }
+#content .module-fancy-heading + .module,
+#content .module-fancy-heading + * .module:first-child{ margin-top: 0; }
+
+/* ---- equal-height card grids: any row of .module-image / .testimonial-item
+   siblings stretches evenly instead of being pushed to one side ----------- */
+#content .module_subrow.themify_builder_sub_row{
+  align-items: stretch;
+}
+#content .module-image, #content .testimonial-item{
+  height: 100%;
 }
 
 /* ---- no horizontal scroll anywhere --------------------------------------- */
@@ -128,14 +149,15 @@ html, body{ overflow-x: hidden; }
   background: var(--surface);
   border-left:1px solid var(--line);
   transform: translateX(100%);
-  transition: transform .35s var(--ease-out);
+  visibility: hidden;
+  transition: transform .35s var(--ease-out), visibility 0s linear .35s;
   z-index: 900;
   display:flex;
   flex-direction:column;
   overflow-y:auto;
   padding: var(--sp-3);
 }
-.cs-drawer.cs-open{ transform: translateX(0); }
+.cs-drawer.cs-open{ transform: translateX(0); visibility: visible; transition: transform .35s var(--ease-out); }
 .cs-drawer-overlay{
   position: fixed; inset:0; background:rgba(0,0,0,.55);
   opacity:0; pointer-events:none; transition:opacity .3s ease; z-index:899;
@@ -878,6 +900,114 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
 }
 
 /* ==========================================================================
+   Standard page hero -- balanced 2-col grid, text+search left, image right.
+   ========================================================================== */
+.cs-hero{
+  padding: 56px var(--container-pad);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.cs-hero-grid{
+  max-width: var(--container-max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+.cs-hero-text{ min-width: 0; }
+.cs-hero-eyebrow{
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--muted, #5b6472);
+}
+.cs-hero-text h1, .cs-hero-text h2{
+  margin: 0 0 10px;
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 800;
+  line-height: 1.05;
+  color: #15181f;
+}
+.cs-hero-text h6{
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #2a3342;
+}
+.cs-hero-text p{
+  margin: 0 0 24px;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: #5b6472;
+  max-width: 52ch;
+}
+.cs-hero-search{ margin-bottom: 18px; }
+.cs-hero-search-label{
+  display: block;
+  font-weight: 700;
+  font-size: 15px;
+  color: #15181f;
+  margin-bottom: 10px;
+}
+.cs-hero-search .is-search-form{ max-width: 460px; }
+.cs-hero-search-sub{
+  margin: 8px 0 0 !important;
+  font-size: 13px !important;
+  color: var(--muted, #8a93a3) !important;
+}
+.cs-hero-chips{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+.cs-chip{
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #eef4fe;
+  color: #1e6fe0;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background .2s ease, transform .2s ease;
+}
+.cs-chip:hover{ background:#dde9fd; transform: translateY(-2px); }
+.cs-hero-image-col{
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 320px;
+}
+.cs-hero-image-bg{
+  position: absolute;
+  inset: 4%;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #eaf2ff, #f4f9ff);
+  box-shadow: 0 20px 50px rgba(30,111,224,.12);
+}
+.cs-hero-image-col img{
+  position: relative;
+  width: 90%;
+  height: auto;
+  max-height: 420px;
+  object-fit: contain;
+  margin: 0 auto;
+  display: block;
+}
+@media (max-width: 900px){
+  .cs-hero-grid{ grid-template-columns: 1fr; gap: 28px; }
+  .cs-hero-image-col{ order: 2; min-height: 220px; }
+  .cs-hero-text{ order: 1; }
+  .cs-hero{ padding: 36px var(--container-pad); }
+}
+
+/* ==========================================================================
    "Find the Right Part for Your Car" CTA -- replaces the old broken/empty
    "Search Your Part" black placeholder column. Breaks out of whatever grid
    cell it was in to render as a clean, centered, full-width band.
@@ -914,3 +1044,126 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
   max-width: 520px;
   margin: 0 auto;
 }
+
+/* ==========================================================================
+   Fix: the clickable logo/link overlay (.image-pro-external) was rendering
+   BEHIND its own image sibling (.image-pro-flip-box-wrap), so clicks never
+   reached the link -- this broke the header logo and several in-page
+   image links site-wide.
+   ========================================================================== */
+.image-pro-wrap{ position: relative; }
+.image-pro-external{ z-index: 2; cursor: pointer; }
+.image-pro-flip-box-wrap{ position: relative; z-index: 1; pointer-events: none; }
+.image-pro-flip-box-wrap a{ pointer-events: auto; }
+
+/* ==========================================================================
+   Hero animation -- entrance stagger + subtle continuous motion, CSS only.
+   Respects prefers-reduced-motion and is simplified under 600px. The hero
+   image itself has no opacity:0 default state, so it's visible immediately
+   even if CSS fails to load or animations are skipped.
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference){
+  .cs-hero-eyebrow, .cs-hero-text h1, .cs-hero-text h2, .cs-hero-text h6,
+  .cs-hero-text > p, .cs-hero-search, .cs-hero-chips{
+    opacity: 0;
+    animation: cs-hero-fade-up .6s var(--ease-out) both;
+  }
+  .cs-hero-eyebrow{ animation-delay: .0s; }
+  .cs-hero-text h1, .cs-hero-text h2{ animation-delay: .08s; }
+  .cs-hero-text h6{ animation-delay: .16s; }
+  .cs-hero-text > p{ animation-delay: .24s; }
+  .cs-hero-search{ animation-delay: .32s; }
+  .cs-hero-chips{ animation-delay: .4s; }
+  @keyframes cs-hero-fade-up{
+    from{ opacity:0; transform: translateY(16px); }
+    to{ opacity:1; transform: translateY(0); }
+  }
+
+  .cs-hero-image-col img{
+    animation: cs-hero-img-in .7s .2s var(--ease-out) both, cs-hero-float 6s 1s ease-in-out infinite;
+  }
+  @keyframes cs-hero-img-in{
+    from{ opacity:0; transform: translateX(28px) scale(.94); }
+    to{ opacity:1; transform: translateX(0) scale(1); }
+  }
+  @keyframes cs-hero-float{
+    0%, 100%{ transform: translateY(0); }
+    50%{ transform: translateY(-8px); }
+  }
+  .cs-hero-image-bg{
+    opacity: 0;
+    animation: cs-hero-bg-in .8s .1s var(--ease-out) forwards;
+  }
+  @keyframes cs-hero-bg-in{ to{ opacity:1; } }
+
+  /* content-matched accent glows, layered behind the image via the bg shape */
+  .cs-hero--electric .cs-hero-image-bg{
+    background: radial-gradient(circle at 50% 50%, rgba(56,142,255,.35), rgba(234,242,255,.9) 65%);
+    animation: cs-hero-bg-in .8s .1s var(--ease-out) forwards, cs-glow-pulse 3.2s 1s ease-in-out infinite;
+  }
+  .cs-hero--brakes .cs-hero-image-bg::after{
+    content:"";
+    position:absolute; inset:10%;
+    border-radius:50%;
+    border: 10px dashed rgba(30,111,224,.18);
+    animation: cs-ring-spin 14s linear infinite;
+  }
+  .cs-hero--oil .cs-hero-image-bg{
+    background: linear-gradient(145deg, #eaf2ff, #f4f9ff);
+    overflow: hidden;
+  }
+  .cs-hero--oil .cs-hero-image-bg::after{
+    content:"";
+    position:absolute; left:20%; top:-10%;
+    width:12px; height:12px; border-radius:50% 50% 50% 0;
+    background: rgba(30,111,224,.25);
+    transform: rotate(45deg);
+    animation: cs-droplet-fall 4.5s 1s ease-in infinite;
+  }
+  .cs-hero--tyre .cs-hero-image-bg::after{
+    content:"";
+    position:absolute; inset:12%;
+    border-radius:50%;
+    border: 14px solid transparent;
+    border-top-color: rgba(30,111,224,.18);
+    border-bottom-color: rgba(30,111,224,.18);
+    animation: cs-ring-spin 10s linear infinite;
+  }
+  @keyframes cs-glow-pulse{ 0%,100%{ filter:brightness(1); } 50%{ filter:brightness(1.08); } }
+  @keyframes cs-ring-spin{ to{ transform: rotate(360deg); } }
+  @keyframes cs-droplet-fall{
+    0%{ transform: translateY(0) rotate(45deg); opacity:0; }
+    15%{ opacity:1; }
+    85%{ opacity:1; }
+    100%{ transform: translateY(260px) rotate(45deg); opacity:0; }
+  }
+}
+.cs-hero-image-bg{ position: absolute; inset: 4%; border-radius: 24px; overflow: hidden; }
+
+@media (max-width: 600px){
+  .cs-hero-eyebrow, .cs-hero-text h1, .cs-hero-text h2, .cs-hero-text h6,
+  .cs-hero-text > p, .cs-hero-search, .cs-hero-chips, .cs-hero-image-col img{
+    animation-duration: .4s !important;
+  }
+  .cs-hero-image-col img{ animation-name: cs-hero-img-in !important; } /* no float loop on small screens */
+  .cs-hero-image-bg::after{ animation: none !important; }
+}
+
+/* ==========================================================================
+   Minimum 44px tap targets on the handful of genuinely-small interactive
+   controls found by the design QA sweep (search submit, hamburger, logo
+   overlay). Screen-reader-only links (1x1, clipped) are correctly excluded
+   -- they're not meant to be visually tapped.
+   ========================================================================== */
+form.is-search-form button.is-search-submit{
+  min-width: 44px !important;
+  min-height: 44px !important;
+}
+.menu-module-burger{
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+}
+.image-pro-external{ min-height: 44px; }
