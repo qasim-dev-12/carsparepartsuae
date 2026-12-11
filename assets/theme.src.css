@@ -121,72 +121,233 @@ html, body{ overflow-x: hidden; }
   transform-origin: left;
 }
 
-/* hamburger drawer (built fresh; reuses existing nav links via JS, does not
-   duplicate markup/text -- see theme.js initNavDrawer) */
-.cs-drawer-toggle{
-  display:none;
-  align-items:center;
-  justify-content:center;
-  width:44px;
-  height:44px;
-  border-radius:10px;
-  border:1px solid var(--line);
-  background:var(--surface);
-  color:var(--text);
-  cursor:pointer;
+/* ==========================================================================
+   Auto Parts sidebar -- left-side drawer, built + populated by theme.js
+   (initNavDrawer). Reuses the page's own native hamburger(s) as the open
+   trigger (whichever row is visible at the current breakpoint already
+   exists in the markup), so no extra toggle button is injected here.
+   ========================================================================== */
+:root{
+  --cs-blue:#2563eb;
+  --cs-blue-tint:rgba(37,99,235,.18);
+  --cs-panel-w:340px;
 }
-.cs-drawer-toggle svg{ width:22px; height:22px; }
-@media (max-width:1023px){
-  .cs-drawer-toggle{ display:inline-flex; }
-  /* the legacy inline nav row is replaced by the drawer below 1024px */
-  #tbp_header .tb_x1yv870{ display:none !important; }
+
+/* turn the native 3-bar icon into an X while the drawer is open */
+.menu-module-burger-inner,
+.menu-module-burger-inner:before,
+.menu-module-burger-inner:after{
+  transition: transform .3s var(--ease-out), opacity .25s ease, border-color .25s ease;
 }
-.cs-drawer{
-  position: fixed;
-  inset: 0 0 0 auto;
-  width: min(340px, 86vw);
-  height: 100dvh;
-  background: var(--surface);
-  border-left:1px solid var(--line);
-  transform: translateX(100%);
-  visibility: hidden;
-  transition: transform .35s var(--ease-out), visibility 0s linear .35s;
-  z-index: 900;
-  display:flex;
-  flex-direction:column;
-  overflow-y:auto;
-  padding: var(--sp-3);
-}
-.cs-drawer.cs-open{ transform: translateX(0); visibility: visible; transition: transform .35s var(--ease-out); }
+.menu-module-burger.cs-burger-open .menu-module-burger-inner{ border-bottom-color:transparent !important; }
+.menu-module-burger.cs-burger-open .menu-module-burger-inner:before{ top:50% !important; transform:rotate(45deg) !important; }
+.menu-module-burger.cs-burger-open .menu-module-burger-inner:after{ top:50% !important; transform:rotate(-45deg) !important; }
+.cs-auto-parts-label{ cursor:pointer; user-select:none; }
+
 .cs-drawer-overlay{
-  position: fixed; inset:0; background:rgba(0,0,0,.55);
-  opacity:0; pointer-events:none; transition:opacity .3s ease; z-index:899;
+  position: fixed; inset:0;
+  background: rgba(2,6,23,.6);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity:0; pointer-events:none;
+  transition: opacity .3s ease;
+  z-index: 9999;
 }
 .cs-drawer-overlay.cs-open{ opacity:1; pointer-events:auto; }
+
+.cs-drawer{
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: min(var(--cs-panel-w), 88vw);
+  height: 100dvh;
+  z-index: 10000;
+  display:flex;
+  flex-direction:column;
+  background: linear-gradient(160deg, #0f172a, #111c33);
+  border-radius: 0 20px 20px 0;
+  box-shadow: 0 30px 60px rgba(0,0,0,.45), inset -3px 0 0 var(--cs-blue);
+  color:#fff;
+  transform: translateX(-100%);
+  transition: transform .35s cubic-bezier(.22,1,.36,1);
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  outline:none;
+}
+.cs-drawer.cs-open{ transform: translateX(0); }
+.cs-drawer.cs-dragging{ transition:none; }
+@media (min-width:480px){ .cs-drawer{ width: var(--cs-panel-w); } }
+
+.cs-drawer-head{
+  flex: 0 0 auto;
+  display:flex; align-items:center; justify-content:space-between;
+  padding: 18px 18px 14px;
+}
+.cs-drawer-brand{
+  display:flex; align-items:center; gap:10px;
+  font-weight:800; font-size:17px; letter-spacing:.2px; color:#fff;
+}
+.cs-drawer-brand .cs-ico{ color: var(--cs-blue); width:24px; height:24px; }
 .cs-drawer-close{
-  align-self:flex-end;
-  width:40px; height:40px; border-radius:50%;
-  border:1px solid var(--line); background:var(--surface-2); color:var(--text);
+  width:40px; height:40px; min-width:44px; min-height:44px;
+  border-radius:10px; border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.06); color:#fff;
   display:flex; align-items:center; justify-content:center; cursor:pointer;
-  margin-bottom: var(--sp-2);
+  transition: background .2s ease, color .2s ease, transform .2s ease;
 }
+.cs-drawer-close:hover, .cs-drawer-close:focus-visible{ background: var(--cs-blue); transform: translateY(-1px); }
+.cs-drawer-close .cs-ico{ width:18px; height:18px; }
+
+.cs-drawer-search{
+  flex: 0 0 auto;
+  margin: 0 18px 12px;
+  position: relative;
+  display:flex; align-items:center;
+}
+.cs-search-ico{
+  position:absolute; left:12px; width:17px; height:17px; color:rgba(255,255,255,.5); pointer-events:none;
+}
+.cs-drawer-search-input{
+  width:100%;
+  font-size:16px;
+  line-height:1.2;
+  padding:11px 12px 11px 36px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.06);
+  color:#fff;
+}
+.cs-drawer-search-input::placeholder{ color:rgba(255,255,255,.45); }
+.cs-drawer-search-input:focus-visible{ outline:2px solid var(--cs-blue); outline-offset:1px; }
+
+.cs-drawer-scroll{
+  flex: 1 1 auto;
+  overflow-y:auto;
+  overscroll-behavior: contain;
+  padding: 2px 10px 10px 18px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 16px, #000 calc(100% - 16px), transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 16px, #000 calc(100% - 16px), transparent);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(37,99,235,.5) transparent;
+}
+.cs-drawer-scroll::-webkit-scrollbar{ width:6px; }
+.cs-drawer-scroll::-webkit-scrollbar-track{ background:transparent; }
+.cs-drawer-scroll::-webkit-scrollbar-thumb{ background: rgba(37,99,235,.5); border-radius:6px; }
+
+.cs-drawer-empty{ color:rgba(255,255,255,.55); font-size:14px; padding:16px 8px; text-align:center; }
+
 .cs-drawer-list{ list-style:none; margin:0; padding:0; }
-.cs-drawer-list > li{
-  border-bottom:1px solid var(--line);
-  opacity:0; transform: translateX(16px);
-}
-.cs-drawer.cs-open .cs-drawer-list > li{
+.cs-drawer-item{ opacity:0; transform: translateY(12px); }
+.cs-drawer.cs-open .cs-drawer-item{
   animation: cs-drawer-item-in .4s var(--ease-out) forwards;
+  animation-delay: calc(var(--i, 0) * 30ms);
 }
-@keyframes cs-drawer-item-in{ to{ opacity:1; transform:translateX(0); } }
-.cs-drawer-list a{
-  display:block; padding:14px 4px; color:var(--text); text-decoration:none;
-  font-weight:600; min-height:44px;
+@keyframes cs-drawer-item-in{ to{ opacity:1; transform:translateY(0); } }
+
+.cs-drawer-link{
+  position:relative;
+  display:flex; align-items:center; gap:12px;
+  min-height:48px;
+  padding: 0 10px 0 14px;
+  margin-right:8px;
+  border-radius:10px;
+  color:#fff; text-decoration:none;
+  font-size:15px; font-weight:600;
+  transition: background .2s ease;
 }
-.cs-drawer-list a:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+.cs-drawer-link::before{
+  content:""; position:absolute; left:0; top:8px; bottom:8px; width:3px;
+  border-radius:2px; background:transparent; transition: background .2s ease;
+}
+.cs-drawer-link:hover, .cs-drawer-link:focus-visible{ background: rgba(255,255,255,.07); }
+.cs-drawer-link:hover::before, .cs-drawer-link:focus-visible::before,
+.cs-drawer-link.is-current::before{ background: var(--cs-blue); }
+.cs-drawer-link.is-current{ background: rgba(37,99,235,.14); }
+.cs-drawer-link.is-current .cs-link-text{ color: #9db9fb; }
+.cs-drawer-link:focus-visible{ outline:2px solid var(--cs-blue); outline-offset:2px; }
+
+.cs-link-text{ flex:1 1 auto; }
+.cs-link-arrow{
+  width:16px; height:16px; color:rgba(255,255,255,.35); flex:0 0 auto;
+  transition: transform .2s ease, color .2s ease;
+}
+.cs-drawer-link:hover .cs-link-arrow, .cs-drawer-link:focus-visible .cs-link-arrow{
+  transform: translateX(3px); color: #fff;
+}
+
+.cs-ico-tile{
+  flex:0 0 auto;
+  width:38px; height:38px; border-radius:10px;
+  display:flex; align-items:center; justify-content:center;
+  background: var(--cs-blue-tint);
+  color: #9db9fb;
+  transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+.cs-ico-tile .cs-ico{ transition: transform .2s ease; }
+.cs-drawer-link:hover .cs-ico-tile, .cs-drawer-link:focus-visible .cs-ico-tile,
+.cs-drawer-link.is-current .cs-ico-tile{
+  background: var(--cs-blue); color:#fff;
+}
+.cs-drawer-link:hover .cs-ico-tile .cs-ico, .cs-drawer-link:focus-visible .cs-ico-tile .cs-ico,
+.cs-drawer-link.is-current .cs-ico-tile .cs-ico{ transform: translateY(-1px); }
+
+.cs-ico{
+  width:22px; height:22px;
+  fill:none; stroke:currentColor; stroke-width:1.75;
+  stroke-linecap:round; stroke-linejoin:round;
+  display:block;
+  flex: none;
+}
+
+.cs-drawer-foot{
+  flex: 0 0 auto;
+  display:flex; gap:10px;
+  padding: 14px 18px calc(14px + env(safe-area-inset-bottom));
+  border-top: 1px solid rgba(255,255,255,.1);
+}
+.cs-drawer-foot-link{
+  flex:1 1 0;
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  min-height:44px;
+  border-radius:10px;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.12);
+  color:#fff; text-decoration:none; font-weight:700; font-size:14px;
+  transition: background .2s ease, transform .2s ease;
+}
+.cs-drawer-foot-link:hover, .cs-drawer-foot-link:focus-visible{ background: var(--cs-blue); transform: translateY(-1px); }
+.cs-drawer-foot-link .cs-ico{ width:18px; height:18px; }
+
+body.cs-scroll-locked{
+  position: fixed;
+  left:0; right:0;
+  width:100%;
+  overflow:hidden;
+}
+
+@media (max-width:1023px){
+  .cs-drawer-head{ padding:14px 14px 10px; }
+  .cs-drawer-search{ margin:0 14px 10px; }
+  .cs-drawer-scroll{ padding-left:14px; }
+  .cs-drawer-foot{ padding:12px 14px calc(12px + env(safe-area-inset-bottom)); }
+}
+@media (max-width:480px){
+  .cs-drawer-overlay{ backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+}
+/* short / landscape phones: shrink head+foot so the list keeps the room */
+@media (max-height:560px){
+  .cs-drawer-head{ padding:10px 14px 8px; }
+  .cs-drawer-brand{ font-size:15px; }
+  .cs-drawer-search{ margin-bottom:8px; }
+  .cs-drawer-search-input{ padding:8px 10px 8px 34px; }
+  .cs-drawer-foot{ padding:8px 14px calc(8px + env(safe-area-inset-bottom)); }
+  .cs-drawer-foot-link{ min-height:40px; font-size:13px; }
+  .cs-drawer-link{ min-height:44px; }
+}
 @media (prefers-reduced-motion: reduce){
-  .cs-drawer{ transition:none; }
-  .cs-drawer-list > li{ opacity:1; transform:none; animation:none; }
+  .cs-drawer, .cs-drawer-overlay{ transition:none; }
+  .cs-drawer-item{ opacity:1; transform:none; animation:none; }
+  .menu-module-burger-inner, .menu-module-burger-inner:before, .menu-module-burger-inner:after{ transition:none; }
 }
 
 /* ==========================================================================
