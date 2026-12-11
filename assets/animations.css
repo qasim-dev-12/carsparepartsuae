@@ -14,7 +14,6 @@
     transition: opacity .6s cubic-bezier(.22,.68,0,1.01),
                 transform .6s cubic-bezier(.22,.68,0,1.01);
     transition-delay: var(--reveal-delay, 0s);
-    will-change: opacity, transform;
   }
   html.js-anim .reveal.reveal-left   { transform: translateX(-32px); }
   html.js-anim .reveal.reveal-right  { transform: translateX(32px); }
